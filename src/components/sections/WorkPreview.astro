@@ -18,10 +18,10 @@ const { work, featured = false } = Astro.props;
 const coverHeight = featured ? "h-96 md:h-[32rem]" : "h-96";
 
 const unlocalizedPath = unlocalizedUrl(work.slug);
-// EduConnect's case study lives at its own /educonnect-description route instead of /work/educonnect.
+// EduConnect opens its product page at /educonnect/ instead of a /work/ case study.
 const localizedPath =
 	unlocalizedPath === "/educonnect"
-		? translatePath(currentLocale ?? defaultLocale, "/educonnect-description")
+		? translatePath(currentLocale ?? defaultLocale, "/educonnect/")
 		: translatePath(currentLocale ?? defaultLocale, `/work${unlocalizedPath}`);
 
 const videoSrc = work.data?.video ? await loadVideo(work.data.video) : null;
