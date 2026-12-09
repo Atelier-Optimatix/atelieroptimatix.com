@@ -214,9 +214,93 @@ declare module 'astro:content' {
   collection: "docs";
   data: InferEntrySchema<"docs">
 } & { render(): Render[".mdoc"] };
+"en/educonnect-library-borrowers.mdoc": {
+	id: "en/educonnect-library-borrowers.mdoc";
+  slug: "en/educonnect-library-borrowers";
+  body: string;
+  collection: "docs";
+  data: InferEntrySchema<"docs">
+} & { render(): Render[".mdoc"] };
+"en/educonnect-library-catalogue.mdoc": {
+	id: "en/educonnect-library-catalogue.mdoc";
+  slug: "en/educonnect-library-catalogue";
+  body: string;
+  collection: "docs";
+  data: InferEntrySchema<"docs">
+} & { render(): Render[".mdoc"] };
+"en/educonnect-library-circulation-desk.mdoc": {
+	id: "en/educonnect-library-circulation-desk.mdoc";
+  slug: "en/educonnect-library-circulation-desk";
+  body: string;
+  collection: "docs";
+  data: InferEntrySchema<"docs">
+} & { render(): Render[".mdoc"] };
+"en/educonnect-library-fines.mdoc": {
+	id: "en/educonnect-library-fines.mdoc";
+  slug: "en/educonnect-library-fines";
+  body: string;
+  collection: "docs";
+  data: InferEntrySchema<"docs">
+} & { render(): Render[".mdoc"] };
+"en/educonnect-library-holds.mdoc": {
+	id: "en/educonnect-library-holds.mdoc";
+  slug: "en/educonnect-library-holds";
+  body: string;
+  collection: "docs";
+  data: InferEntrySchema<"docs">
+} & { render(): Render[".mdoc"] };
+"en/educonnect-library-my-library.mdoc": {
+	id: "en/educonnect-library-my-library.mdoc";
+  slug: "en/educonnect-library-my-library";
+  body: string;
+  collection: "docs";
+  data: InferEntrySchema<"docs">
+} & { render(): Render[".mdoc"] };
+"en/educonnect-library-overview.mdoc": {
+	id: "en/educonnect-library-overview.mdoc";
+  slug: "en/educonnect-library-overview";
+  body: string;
+  collection: "docs";
+  data: InferEntrySchema<"docs">
+} & { render(): Render[".mdoc"] };
+"en/educonnect-library-portal.mdoc": {
+	id: "en/educonnect-library-portal.mdoc";
+  slug: "en/educonnect-library-portal";
+  body: string;
+  collection: "docs";
+  data: InferEntrySchema<"docs">
+} & { render(): Render[".mdoc"] };
+"en/educonnect-library-reports.mdoc": {
+	id: "en/educonnect-library-reports.mdoc";
+  slug: "en/educonnect-library-reports";
+  body: string;
+  collection: "docs";
+  data: InferEntrySchema<"docs">
+} & { render(): Render[".mdoc"] };
+"en/educonnect-library-stocktake.mdoc": {
+	id: "en/educonnect-library-stocktake.mdoc";
+  slug: "en/educonnect-library-stocktake";
+  body: string;
+  collection: "docs";
+  data: InferEntrySchema<"docs">
+} & { render(): Render[".mdoc"] };
+"en/educonnect-list-reports.mdoc": {
+	id: "en/educonnect-list-reports.mdoc";
+  slug: "en/educonnect-list-reports";
+  body: string;
+  collection: "docs";
+  data: InferEntrySchema<"docs">
+} & { render(): Render[".mdoc"] };
 "en/educonnect-navigating-the-dashboard.mdoc": {
 	id: "en/educonnect-navigating-the-dashboard.mdoc";
   slug: "en/educonnect-navigating-the-dashboard";
+  body: string;
+  collection: "docs";
+  data: InferEntrySchema<"docs">
+} & { render(): Render[".mdoc"] };
+"en/educonnect-notice-board.mdoc": {
+	id: "en/educonnect-notice-board.mdoc";
+  slug: "en/educonnect-notice-board";
   body: string;
   collection: "docs";
   data: InferEntrySchema<"docs">
@@ -231,6 +315,13 @@ declare module 'astro:content' {
 "en/educonnect-setting-up-a-new-institute.mdoc": {
 	id: "en/educonnect-setting-up-a-new-institute.mdoc";
   slug: "en/educonnect-setting-up-a-new-institute";
+  body: string;
+  collection: "docs";
+  data: InferEntrySchema<"docs">
+} & { render(): Render[".mdoc"] };
+"en/educonnect-student-search-and-profile.mdoc": {
+	id: "en/educonnect-student-search-and-profile.mdoc";
+  slug: "en/educonnect-student-search-and-profile";
   body: string;
   collection: "docs";
   data: InferEntrySchema<"docs">
@@ -480,6 +571,13 @@ declare module 'astro:content' {
   collection: "docs";
   data: InferEntrySchema<"docs">
 } & { render(): Render[".mdoc"] };
+"en/kindercare-staff-announcements.mdoc": {
+	id: "en/kindercare-staff-announcements.mdoc";
+  slug: "en/kindercare-staff-announcements";
+  body: string;
+  collection: "docs";
+  data: InferEntrySchema<"docs">
+} & { render(): Render[".mdoc"] };
 "en/kindercare-staff-getting-started.mdoc": {
 	id: "en/kindercare-staff-getting-started.mdoc";
   slug: "en/kindercare-staff-getting-started";
@@ -629,6 +727,13 @@ declare module 'astro:content' {
   collection: "pages";
   data: InferEntrySchema<"pages">
 } & { render(): Render[".mdoc"] };
+"en/cookies-and-third-parties.mdoc": {
+	id: "en/cookies-and-third-parties.mdoc";
+  slug: "en/cookies-and-third-parties";
+  body: string;
+  collection: "pages";
+  data: InferEntrySchema<"pages">
+} & { render(): Render[".mdoc"] };
 "en/educonnect-privacy-policy.mdoc": {
 	id: "en/educonnect-privacy-policy.mdoc";
   slug: "en/educonnect-privacy-policy";
@@ -664,9 +769,16 @@ declare module 'astro:content' {
   collection: "pages";
   data: InferEntrySchema<"pages">
 } & { render(): Render[".mdoc"] };
-"en/payment-disclamer.mdoc": {
-	id: "en/payment-disclamer.mdoc";
-  slug: "en/payment-disclamer";
+"en/payment-disclaimer.mdoc": {
+	id: "en/payment-disclaimer.mdoc";
+  slug: "en/payment-disclaimer";
+  body: string;
+  collection: "pages";
+  data: InferEntrySchema<"pages">
+} & { render(): Render[".mdoc"] };
+"en/platform-privacy.mdoc": {
+	id: "en/platform-privacy.mdoc";
+  slug: "en/platform-privacy";
   body: string;
   collection: "pages";
   data: InferEntrySchema<"pages">
@@ -688,6 +800,13 @@ declare module 'astro:content' {
 "en/terms-and-conditions.mdoc": {
 	id: "en/terms-and-conditions.mdoc";
   slug: "en/terms-and-conditions";
+  body: string;
+  collection: "pages";
+  data: InferEntrySchema<"pages">
+} & { render(): Render[".mdoc"] };
+"en/website-privacy.mdoc": {
+	id: "en/website-privacy.mdoc";
+  slug: "en/website-privacy";
   body: string;
   collection: "pages";
   data: InferEntrySchema<"pages">
@@ -716,6 +835,13 @@ declare module 'astro:content' {
 "es/contact.mdoc": {
 	id: "es/contact.mdoc";
   slug: "es/contact";
+  body: string;
+  collection: "pages";
+  data: InferEntrySchema<"pages">
+} & { render(): Render[".mdoc"] };
+"es/cookies-and-third-parties.mdoc": {
+	id: "es/cookies-and-third-parties.mdoc";
+  slug: "es/cookies-and-third-parties";
   body: string;
   collection: "pages";
   data: InferEntrySchema<"pages">
@@ -755,9 +881,16 @@ declare module 'astro:content' {
   collection: "pages";
   data: InferEntrySchema<"pages">
 } & { render(): Render[".mdoc"] };
-"es/payment-disclamer.mdoc": {
-	id: "es/payment-disclamer.mdoc";
-  slug: "es/payment-disclamer";
+"es/payment-disclaimer.mdoc": {
+	id: "es/payment-disclaimer.mdoc";
+  slug: "es/payment-disclaimer";
+  body: string;
+  collection: "pages";
+  data: InferEntrySchema<"pages">
+} & { render(): Render[".mdoc"] };
+"es/platform-privacy.mdoc": {
+	id: "es/platform-privacy.mdoc";
+  slug: "es/platform-privacy";
   body: string;
   collection: "pages";
   data: InferEntrySchema<"pages">
@@ -779,6 +912,13 @@ declare module 'astro:content' {
 "es/terms-and-conditions.mdoc": {
 	id: "es/terms-and-conditions.mdoc";
   slug: "es/terms-and-conditions";
+  body: string;
+  collection: "pages";
+  data: InferEntrySchema<"pages">
+} & { render(): Render[".mdoc"] };
+"es/website-privacy.mdoc": {
+	id: "es/website-privacy.mdoc";
+  slug: "es/website-privacy";
   body: string;
   collection: "pages";
   data: InferEntrySchema<"pages">
@@ -807,6 +947,13 @@ declare module 'astro:content' {
 "ms/contact.mdoc": {
 	id: "ms/contact.mdoc";
   slug: "ms/contact";
+  body: string;
+  collection: "pages";
+  data: InferEntrySchema<"pages">
+} & { render(): Render[".mdoc"] };
+"ms/cookies-and-third-parties.mdoc": {
+	id: "ms/cookies-and-third-parties.mdoc";
+  slug: "ms/cookies-and-third-parties";
   body: string;
   collection: "pages";
   data: InferEntrySchema<"pages">
@@ -846,9 +993,16 @@ declare module 'astro:content' {
   collection: "pages";
   data: InferEntrySchema<"pages">
 } & { render(): Render[".mdoc"] };
-"ms/payment-disclamer.mdoc": {
-	id: "ms/payment-disclamer.mdoc";
-  slug: "ms/payment-disclamer";
+"ms/payment-disclaimer.mdoc": {
+	id: "ms/payment-disclaimer.mdoc";
+  slug: "ms/payment-disclaimer";
+  body: string;
+  collection: "pages";
+  data: InferEntrySchema<"pages">
+} & { render(): Render[".mdoc"] };
+"ms/platform-privacy.mdoc": {
+	id: "ms/platform-privacy.mdoc";
+  slug: "ms/platform-privacy";
   body: string;
   collection: "pages";
   data: InferEntrySchema<"pages">
@@ -870,6 +1024,13 @@ declare module 'astro:content' {
 "ms/terms-and-conditions.mdoc": {
 	id: "ms/terms-and-conditions.mdoc";
   slug: "ms/terms-and-conditions";
+  body: string;
+  collection: "pages";
+  data: InferEntrySchema<"pages">
+} & { render(): Render[".mdoc"] };
+"ms/website-privacy.mdoc": {
+	id: "ms/website-privacy.mdoc";
+  slug: "ms/website-privacy";
   body: string;
   collection: "pages";
   data: InferEntrySchema<"pages">

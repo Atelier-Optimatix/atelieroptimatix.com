@@ -1,6 +1,13 @@
-import { defineCollection, z } from "astro:content";
+import { defineCollection } from "astro:content";
+import { glob } from "astro/loaders";
+import { z } from "astro/zod";
+
+// Entry ids are the file path without its extension, e.g. `en/educonnect`.
+const mdoc = (collection: string) =>
+	glob({ pattern: "**/*.mdoc", base: `./src/content/${collection}` });
 
 const pagesCollection = defineCollection({
+	loader: mdoc("pages"),
 	schema: ({ image }) =>
 		z.object({
 			title: z.string(),
@@ -22,6 +29,7 @@ const pagesCollection = defineCollection({
 });
 
 const postsCollection = defineCollection({
+	loader: mdoc("posts"),
 	schema: ({ image }) =>
 		z.object({
 			title: z.string(),
@@ -37,6 +45,7 @@ const postsCollection = defineCollection({
 });
 
 const worksCollection = defineCollection({
+	loader: mdoc("works"),
 	schema: ({ image }) =>
 		z.object({
 			title: z.string(),
@@ -52,6 +61,7 @@ const worksCollection = defineCollection({
 });
 
 const servicesCollection = defineCollection({
+	loader: mdoc("services"),
 	schema: ({ image }) =>
 		z.object({
 			title: z.string(),
@@ -73,6 +83,7 @@ const servicesCollection = defineCollection({
 // reference them by string (`HelpTooltip(slug: '...')`). Renaming a file
 // silently empties those tooltips - add a new doc instead.
 const docsCollection = defineCollection({
+	loader: mdoc("docs"),
 	schema: () =>
 		z.object({
 			title: z.string(),

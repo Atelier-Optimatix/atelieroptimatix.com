@@ -18,6 +18,9 @@ const Template = (props: OgData) => (
 		style={{
 			display: "flex",
 			flexDirection: "row",
+			// Padding and border count inside the 600x315 card. Without this the
+			// footer text is pushed off the canvas.
+			boxSizing: "border-box",
 			width: "100%",
 			height: "100%",
 			color: "#ffffff",

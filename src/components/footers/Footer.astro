@@ -28,7 +28,7 @@ const posts = await getCollection("posts");
 // get top 6 pages which are informational pages
 const topInfoPages = pages
   .map((page) => {
-    const [lang, ...slug] = page.slug.split("/");
+    const [lang, ...slug] = page.id.split("/");
     const pageName = slug.join("/");
     // homepage/index map to the site root; everything else keeps its name.
     const unlocalized =
@@ -36,7 +36,7 @@ const topInfoPages = pages
     return {
       ...page,
       lang: lang,
-      slug: translatePath(lang, unlocalized),
+      id: translatePath(lang, unlocalized),
     };
   })
   .filter(
@@ -46,11 +46,11 @@ const topInfoPages = pages
 
 const lastPosts = posts
   .map((page) => {
-    const [lang, ...slug] = page.slug.split("/");
+    const [lang, ...slug] = page.id.split("/");
     return {
       ...page,
       lang: lang,
-      slug: translatePath(lang, `/post${unlocalizedUrl(`/${page.slug}`)}`),
+      id: translatePath(lang, `/post${unlocalizedUrl(`/${page.id}`)}`),
     };
   })
   .filter((page) => page.lang === currentLocale)
@@ -112,9 +112,9 @@ const lastPosts = posts
                   </p>
                   <ul class="text-white/[0.65] mb-3 list-none">
                     {
-                      topInfoPages.map(({ data: { title }, slug }) => (
+                      topInfoPages.map(({ data: { title }, id }) => (
                         <li>
-                          <a href={slug}>{title}</a>
+                          <a href={id}>{title}</a>
                         </li>
                       ))
                     }
@@ -145,9 +145,9 @@ const lastPosts = posts
                 </p>
                 <ul class="text-white/[0.65] mb-3 list-none">
                   {
-                    lastPosts.map(({ data: { title }, slug }) => (
+                    lastPosts.map(({ data: { title }, id }) => (
                       <li>
-                        <a href={slug}>{title}</a>
+                        <a href={id}>{title}</a>
                       </li>
                     ))
                   }

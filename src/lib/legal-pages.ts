@@ -18,7 +18,7 @@ export async function getLegalPages(locale: string | undefined) {
 	const pages = await getCollection("pages");
 	return pages
 		.map((page) => {
-			const [lang, ...rest] = page.slug.split("/");
+			const [lang, ...rest] = page.id.split("/");
 			const name = rest.join("/");
 			return { lang, name, title: page.data.title, legal: page.data.legal, href: translatePath(lang, `/${name}`) };
 		})
