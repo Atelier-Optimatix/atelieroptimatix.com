@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import { resolve } from "node:path";
 import satori, { type SatoriOptions } from "satori";
 import sharp from "sharp";
 import { siteTitle } from "site";
@@ -9,6 +11,12 @@ export interface OgData {
 	logo?: string;
 	date?: Date;
 }
+
+// Open Sans 1.10 (Apache 2.0, see LICENSE.txt beside the files), read once per build.
+// Paths start at the project root because Astro bundles this module into dist/.
+const fonts = Promise.all(
+	["OpenSans-ExtraBold.ttf", "OpenSans-Regular.ttf"].map((file) => readFile(resolve("src/assets/fonts", file))),
+);
 
 /**
  * Opengraph template to generate svg
@@ -97,11 +105,7 @@ const generateOgImage = async (
 	cover?: string,
 	logo?: string,
 ): Promise<Buffer> => {
-	const openSansBoldRes = await fetch("https://www.1001fonts.com/download/font/open-sans.extrabold.ttf");
-	const openSansBold = await openSansBoldRes.arrayBuffer();
-
-	const openSansRegularRes = await fetch("https://www.1001fonts.com/download/font/open-sans.regular.ttf");
-	const openSansRegular = await openSansRegularRes.arrayBuffer();
+	const [openSansBold, openSansRegular] = await fonts;
 
 	const options: SatoriOptions = {
 		width: 600,
