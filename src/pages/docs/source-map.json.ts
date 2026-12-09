@@ -11,9 +11,9 @@ export const GET: APIRoute = async () => {
 	const allDocs = await getCollection("docs", ({ data }) => !data.hidden);
 
 	const entries = allDocs
-		.filter((doc) => doc.slug.startsWith(`${defaultLocale}/`))
+		.filter((doc) => doc.id.startsWith(`${defaultLocale}/`))
 		.map((doc) => ({
-			slug: doc.slug.slice(defaultLocale.length + 1),
+			slug: doc.id.slice(defaultLocale.length + 1),
 			title: doc.data.title,
 			sourcePaths: doc.data.sourcePaths,
 		}));

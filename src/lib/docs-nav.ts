@@ -73,7 +73,7 @@ export type DocProductGroup = {
 
 /** Strips the locale prefix that `getCollection` puts on every docs slug. */
 export function docSlug(entry: DocEntry): string {
-	const [, ...rest] = entry.slug.split("/");
+	const [, ...rest] = entry.id.split("/");
 	return rest.join("/");
 }
 
@@ -91,7 +91,7 @@ function sectionIndex(section: string): number {
 export async function getDocsNav(): Promise<DocProductGroup[]> {
 	const all = await getCollection(
 		"docs",
-		({ data, slug }) => !data.hidden && slug.startsWith(`${defaultLocale}/`),
+		({ data, id }) => !data.hidden && id.startsWith(`${defaultLocale}/`),
 	);
 
 	return productOrder

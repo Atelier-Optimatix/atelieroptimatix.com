@@ -2,36 +2,28 @@ import alpinejs from "@astrojs/alpinejs";
 import markdoc from "@astrojs/markdoc";
 import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
-import tailwind from "@astrojs/tailwind";
 import keystatic from "@keystatic/astro";
 import AstroPWA from "@vite-pwa/astro";
 import icon from "astro-icon";
-import robotsTxt from "astro-robots-txt";
 import { defineConfig } from "astro/config";
 // import squoosh from "@astrojs/image/service/squoosh";
 import { defaultLocale, locales, siteTitle, siteUrl } from "./site.config";
 
 // Keystatic's admin UI only makes sense against `astro dev` (its "local"
 // storage writes straight to files on disk), and its integration injects
-// SSR-only routes with no opt-out. Those routes need an output mode that
-// allows on-demand rendering, so:
-//   - dev  → "hybrid" (SSR routes allowed; `astro dev` needs no adapter),
-//            which keeps the /keystatic admin working for content editing.
-//   - build → "static", producing a plain static site for GitHub Pages,
-//            with Keystatic left out entirely (the /admin redirect is a
-//            harmless no-op in that build).
+// on-demand routes with no opt-out. `astro dev` serves those without an adapter;
+// the build leaves Keystatic out entirely and stays plain static output for
+// GitHub Pages (the /admin redirect is a harmless no-op there).
 //
 // NOTE: Astro's `defineConfig` does NOT support Vite's function form
 // (`defineConfig((env) => ({...}))`) — passing a function silently drops the
-// whole config (integrations + vite plugins never wire up, which breaks
-// astro-icon's `virtual:astro-icon` and the PWA virtual modules at build
-// time). Detect the dev command from argv instead and keep the object form.
+// whole config. Detect the dev command from argv instead and keep the object form.
 const isDev = process.argv.includes("dev");
 
 // https://astro.build/config
 export default defineConfig({
 	site: siteUrl,
-	output: isDev ? "hybrid" : "static",
+	output: "static",
 	compressHTML: true,
 	i18n: {
 		defaultLocale: defaultLocale,
@@ -48,24 +40,23 @@ export default defineConfig({
 		"/ms/payment-disclamer": "/ms/payment-disclaimer",
 	},
 	vite: {
+		build: {
+			// Keep the browser floor the site had on Vite 5. Vite 8's default is
+			// newer and emits CSS (such as `width >= 1024px` media queries) that
+			// older Safari and Chrome ignore.
+			target: ["es2020", "chrome87", "edge88", "firefox78", "safari14"],
+		},
 		define: {
 			__DATE__: `'${new Date().toISOString()}'`,
 		},
 	},
 	integrations: [
 		alpinejs(),
-		tailwind({
-			// Base style is applied on the file global.css
-			applyBaseStyles: false,
-		}),
 		sitemap(),
 		icon(),
 		react(),
 		markdoc(),
 		...(isDev ? [keystatic()] : []),
-		robotsTxt({
-			policy: [{ userAgent: "*", allow: "/" }],
-		}),
 		AstroPWA({
 			mode: import.meta.env.PROD ? "production" : "development",
 			base: "/",

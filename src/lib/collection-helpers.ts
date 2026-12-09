@@ -1,7 +1,7 @@
-import { type ContentEntryMap, getCollection } from "astro:content";
+import { type CollectionKey, getCollection } from "astro:content";
 import { type Locale, defaultLocale } from "site.config";
 
-export async function getCollectionStaticPaths<CollectionName extends keyof ContentEntryMap>(
+export async function getCollectionStaticPaths<CollectionName extends CollectionKey>(
 	collectionName: CollectionName,
 	locale?: Locale,
 ): Promise<PathParams<CollectionName>[]> {
@@ -12,7 +12,7 @@ export async function getCollectionStaticPaths<CollectionName extends keyof Cont
 	});
 
 	const paths = visibleItems.map((item) => {
-		const [lang, ...slug] = item.slug.split("/");
+		const [lang, ...slug] = item.id.split("/");
 		let localizedSlug = slug;
 
 		if (collectionName === "pages") {

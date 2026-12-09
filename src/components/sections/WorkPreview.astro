@@ -17,7 +17,7 @@ interface Props {
 const { work, featured = false } = Astro.props;
 const coverHeight = featured ? "h-96 md:h-[32rem]" : "h-96";
 
-const unlocalizedPath = unlocalizedUrl(work.slug);
+const unlocalizedPath = unlocalizedUrl(work.id);
 // EduConnect opens its product page at /educonnect/ instead of a /work/ case study.
 const localizedPath =
 	unlocalizedPath === "/educonnect"
