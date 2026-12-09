@@ -42,9 +42,9 @@ export default defineConfig({
 	vite: {
 		build: {
 			// Keep the browser floor the site had on Vite 5. Vite 8's default is
-			// newer and emits CSS (such as `width >= 1024px` media queries) that
+			// newer and its minifier emits CSS (such as `width >= 1024px` media queries) that
 			// older Safari and Chrome ignore.
-			target: ["es2020", "chrome87", "edge88", "firefox78", "safari14"],
+			cssTarget: ["chrome87", "edge88", "firefox78", "safari14"],
 		},
 		define: {
 			__DATE__: `'${new Date().toISOString()}'`,
