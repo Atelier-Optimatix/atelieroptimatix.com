@@ -1,30 +1,165 @@
 ---
-title: "The Library in the Parent Portal"
-description: What parents and students can search, reserve and pay for in the library.
+title: The School Library in the Parent App
+description: See your child's library books, due dates, reservations and fines, and search for a book to reserve. Also why a book can't be borrowed or reserved.
 product: educonnect
 section: For parents
-order: 90
+order: 7
 roles:
   - parent
-lastUpdateDate: 2026-10-21
+lastUpdateDate: 2026-12-25
 sourcePaths:
+  - educonnect-public/edu-frontend/lib/pages/library_page.dart
+  - educonnect-public/edu-frontend/lib/pages/widgets/library_account_view.dart
+  - educonnect-public/edu-frontend/lib/pages/widgets/library_search.dart
   - attendance-web-app/backend/portal/routes/library.js
   - attendance-web-app/backend/services/library/portalLibraryService.js
 screenshotIds:
-  - "library-portal"
-hidden: true
+  - "parent-library"
+  - "parent-library-reserve"
+  - "parent-library-payments"
+hidden: false
 ---
 
-If your school has turned on **Show the library in the parent portal**, you can:
+Open **Library** in the menu. If you have more than one child, check that the right one is selected.
 
-- **Search the catalogue** and see whether a book is on the shelf. You can never see who has it.
-- See your child's **loans** (with due dates), **holds** and **fines**. Only titles the school shows
-  to everyone appear.
-- **Reserve** a book for your child, and cancel a reservation, if the school allows it.
-- **Pay library fines online**, if the school takes online payments and allows it.
+| Tab | What is there |
+| --- | --- |
+| **Books and fines** | What your child has now, what is reserved, and what is owed |
+| **Find a book** | A search of the school library |
 
-When a reserved book is ready, collect it from the library within the number of school days your
-school sets. A weekly reminder is sent if your child has an overdue book and the school has turned
-reminders on.
+If you do not see **Library** in the menu, your school does not show its library in this app.
 
-Library fines apply to students only.
+## What you can't do here
+
+- **Renew a book.** Ask at the library before the due date.
+- **See who has a book.** You only see whether a copy is on the shelf.
+- **Search by subject.** Search by title, author or ISBN.
+
+Your child still borrows and returns books at the library.
+
+## Books on loan
+
+**On loan** shows each book and the day it is due back. "1 of 2" means your child has one book and may
+have two.
+
+**Overdue** means the due date has passed. If your school charges fines, you also see what the fine is
+if the book comes back today. It can grow until the book is returned.
+
+Tap **Past books** to see the last 20 books, with the day each was returned, or **Lost**.
+
+## Reserve a book
+
+You can reserve a book when every copy is out.
+
+1. Tap **Find a book**.
+2. Type at least two letters of the title or author, or the ISBN. The list changes by itself.
+3. Tap the book. The label says **On the shelf** or **All out**.
+4. Tap **Reserve**.
+
+If you leave the search box empty, you can look through all the books from A to Z.
+
+A search shows the first 30 books. If yours is not there, add another word.
+
+### What happens next
+
+The book is now under **Reservations** in **Books and fines**.
+
+| Label | Meaning |
+| --- | --- |
+| **Waiting** | Every copy is out. You see your child's place in the queue |
+| **Ready** | The library is keeping it for your child. Collect it by the day shown |
+
+If nobody collects the book by that day, it goes to the next person or back to the shelf.
+
+### Cancel a reservation
+
+Tap **Cancel reservation**, then **Cancel reservation** again to confirm. If the book is waiting, your
+child loses their place in the queue. If it is ready, the library stops keeping it.
+
+## Why a book can't be reserved
+
+There is no **Reserve** button when a book can't be reserved. The reason is shown instead.
+
+| Message | What to do |
+| --- | --- |
+| **A copy is on the shelf. Borrow it at the library.** | Your child can go and borrow it. Only books that are all out can be reserved |
+| **Already reserved for your child.** | Nothing. Wait until it is ready |
+| **Already borrowed.** | Your child has this book now |
+| **No more books can be reserved for your child here at present. Ask at the library.** | Your child may have reached the limit. Cancel a reservation you do not need, or ask at the library |
+| **Books can't be reserved from the portal. Ask at the library.** | Your school does not take reservations in the app |
+| **Borrowing is paused. Please ask at the library.** | Speak to the librarian |
+
+An overdue book or an unpaid fine does not stop a reservation. It can stop your child borrowing the
+book when it is ready, so settle it first.
+
+## Why your child can't borrow
+
+**Can't borrow another book now** appears at the top of **Books and fines**, with the reason:
+
+- **Already has 2 of 2 books**: return one first.
+- **Has an overdue book**: return it.
+- **Has unpaid library fines**: pay them.
+- **Borrowing is paused**: speak to the librarian.
+
+## Fines
+
+**Unpaid fines** shows what is owed and why: **Late return**, **Lost book** or **Damaged book**. A late
+fine is added when the book comes back.
+
+**If you see Go to payments:**
+
+1. Tap it. The fine is under **Fees to pay**, with the name of the book.
+2. Tap **Pay Online**. See [Paying Fees Online](/docs/shared-parent-payments).
+3. Go back to **Library** and tap **Refresh**.
+
+**If it says "Fines can't be paid online here":** pay at the school office. Do the same for a fine that
+is already part paid.
+
+**Payment in progress** means an online payment was started and is not finished. Look again in a few
+minutes before you pay.
+
+If you think a fine is wrong, speak to the librarian before you pay.
+
+## Notifications
+
+These come to the phone app:
+
+- **Library book ready**: a reserved book can be collected. It says until which day.
+- **Library books overdue**: a weekly reminder, if your school uses it.
+
+Tap one to open the library. If you have more than one child, check which one is selected.
+
+## If the library is not available
+
+The page says so in place of the books.
+
+- **"The library is not available"**: your school does not show its library in this app, or has closed
+  it for your child. The text below says which. The school office can help.
+- **"The library is on hold"**: a fee is unpaid. The page names it. Tap **Go to payments**. After it is
+  paid, come back and tap **Check again**. It can take a minute.
+- **"Portal access is paused"**: the school has closed the whole portal. Contact the school office.
+
+Your child's books are still due on the same day.
+
+For help on the page itself, tap **Take the tour** (the flag) or **Help** (the question mark).
+
+## For school staff
+
+These switches are in **Library → Library Settings**:
+
+| Section | Setting | What it does for parents |
+| --- | --- | --- |
+| **Parent portal** | **Show the library in the parent portal** | Shows the **Library** page. Off to begin with |
+| **Parent portal** | **Let parents and students reserve books** | Shows **Reserve**. **Let borrowers reserve books**, under **Holds**, must be on too |
+| **Holds** | **Holds per borrower** and **School days to collect** | How many books can be reserved, and how long a ready book is kept |
+| **Fines** | **Charge library fines** | Adds fines. Off to begin with |
+| **Parent portal** | **Let parents pay library fines online** | Lets parents pay a fine in the app, if your school takes online payments |
+| **Overdue reminders** | **Send a weekly overdue reminder** | Sends the weekly notification. Off to begin with |
+
+You can also close the library for one child, by hand or while a fee is unpaid. See
+[Library Settings](/docs/educonnect-library-overview#library-settings) for the other rules.
+
+## Related
+
+- [Paying Fees Online](/docs/shared-parent-payments)
+- [Getting Started as a Parent](/docs/shared-parent-getting-started)

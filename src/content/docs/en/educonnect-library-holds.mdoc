@@ -7,7 +7,7 @@ order: 234
 roles:
   - admin
   - staff
-lastUpdateDate: 2026-10-21
+lastUpdateDate: 2026-12-25
 sourcePaths:
   - attendance-web-app/edu-frontend/lib/screens/library/holds_page.dart
   - attendance-web-app/backend/services/library/holdService.js
@@ -24,7 +24,8 @@ A hold reserves a **title**, not a particular copy. Holds queue first come, firs
 ## What happens
 
 1. A borrower reserves a book that is out. The desk can do this with **Reserve a book**; parents and
-   students can too if the portal allows it, and teachers from [My Library](/docs/educonnect-library-my-library).
+   students can too [in the parent app](/docs/educonnect-library-portal) if you allow it, and teachers
+   from [My Library](/docs/educonnect-library-my-library).
 2. When a copy is checked in it goes to the oldest waiting hold and sits on the **hold shelf**. Put
    it physically aside.
 3. The borrower has **School days to collect** (default 3) to pick it up. Lending it to them fulfils

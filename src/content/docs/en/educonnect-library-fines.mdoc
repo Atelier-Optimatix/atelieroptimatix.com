@@ -7,7 +7,7 @@ order: 233
 roles:
   - admin
   - staff
-lastUpdateDate: 2026-10-21
+lastUpdateDate: 2026-12-25
 sourcePaths:
   - attendance-web-app/edu-frontend/lib/screens/library/fines_page.dart
   - attendance-web-app/backend/services/library/fineService.js
@@ -28,11 +28,11 @@ A library fine is an ordinary pending charge on the student's account. That mean
 their statement and is settled the way any other charge is. The library never touches your ledger
 itself.
 
-| Kind | When it is charged |
-| --- | --- |
-| Overdue | Once, when the book is checked in. While the book is out it is only a projection |
-| Lost | When a librarian declares the book lost |
-| Damage | When a librarian records damage |
+| Kind | What parents see | When it is charged |
+| --- | --- | --- |
+| Overdue | **Late return** | Once, when the book is checked in. Until then, parents see what the fine is if it is returned today |
+| Lost | **Lost book** | When a librarian declares the book lost |
+| Damage | **Damaged book** | When a librarian records damage |
 
 Settings: **Fine per late day**, **Days late before fining starts**, **Most for one late book**
 (0 for no cap), **Count school days only** (weekends, holidays and out-of-term days are not late
@@ -48,8 +48,13 @@ can waive an unpaid fine with a reason: it is voided without any ledger entry.
 
 - At the office, through Manual Payment Entry, under the student ID.
 - Online, if your school takes online payments and **Let parents pay library fines online** is on.
-  Fines also appear on the online payments screens whether or not the portal library is on.
+  Parents see the fine on their **Payments** page, with **Pay Online**, whether or not the library is
+  shown in the parent portal. If it is shown, their **Library** page lists the fine too and leads there.
+- A fine that is already part paid can't be finished online. The family pays the rest at the office.
+
+If fines can't be paid online, the **Library** page tells parents to pay at the school office.
 
 ## Related
 
 - [Record a Payment](/docs/educonnect-tutorial-record-a-payment)
+- [The School Library in the Parent App](/docs/educonnect-library-portal)
