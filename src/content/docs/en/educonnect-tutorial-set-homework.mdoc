@@ -1,0 +1,98 @@
+---
+title: "Tutorial: Set Homework or a Note"
+description: Write homework or a note, choose the class and due date, attach files, and publish it to parents. Also how to edit or close it later.
+product: educonnect
+section: Tutorials
+order: 240
+roles:
+  - teacher
+  - admin
+lastUpdateDate: 2026-12-25
+sourcePaths:
+  - attendance-web-app/edu-frontend/lib/screens/homework/homework_editor_page.dart
+  - attendance-web-app/edu-frontend/lib/screens/homework/homework_form_fields.dart
+  - attendance-web-app/edu-frontend/lib/screens/homework/homework_list_page.dart
+  - attendance-web-app/backend/services/lms/staffPostService.js
+screenshotIds:
+  - "homework-new-post"
+  - "homework-list"
+hidden: false
+---
+
+**You need:** the class on your timetable, or to be its class teacher. If you see **You have no
+classes yet**, ask an administrator to add you to the timetable.
+
+## Set homework
+
+1. Open **Homework → Homework** and select **New**.
+2. Leave **Homework** chosen at the top.
+3. Under **Select Class**, tick one or more classes. Then choose the **Subject**.
+4. Write a **Title** and the **Instructions**.
+5. Choose the **Due date** and the **Due time**.
+6. Enter a **Maximum mark**, or leave it empty to give comments only.
+7. Leave **Accept late work** on to let parents hand in after the due date. That work is marked as
+   late. Turn it off, and nothing can be handed in after the due date.
+8. Add files or links if you need them.
+9. Select **Publish** and confirm.
+
+Parents see the homework in their app and get a notification.
+
+**Not ready?** Select **Save draft**. Parents cannot see a draft. Open it from the list later, then
+choose **Edit** or **Publish**.
+
+{% callout type="warning" %}
+Publishing cannot be undone. You can edit or close the homework later, but not take it back.
+{% /callout %}
+
+## Set work for a subject group
+
+If your school has subject groups, choose **Subject group** instead of **Whole classes**. Only the
+students who chose that subject, such as Art, will get the work.
+
+## Add files and links
+
+- **Attach a file**: up to 5 files, PDF, JPEG or PNG, 10 MB each. In the phone app you can attach
+  photos only. Use a web browser to attach a PDF.
+- **Add a link**: give it a **Link name** and a full address starting with `https://`.
+
+## Share a note
+
+Choose **Note** at the top instead of **Homework**. A note is only for reading, such as "Bring
+coloured paper on Friday". It has no due date or mark, and parents are not notified.
+
+## Find it again
+
+The Homework list shows each post with its class, due date and label. Use **Class**, **Subject**,
+**Status** and **School year** at the top to narrow it down.
+
+| Label | Meaning |
+| --- | --- |
+| **Draft** | Parents can't see this yet |
+| **Published** | Parents can see this in their app |
+| **Closed** | Parents still see it. No more work can come in, and it can't be changed |
+| **Note** | Only for reading |
+| **2 to mark** | Work is waiting for a teacher |
+
+## Edit it
+
+Open the post and select **Edit**, then **Save changes**. Parents see the new version straight away.
+
+Once any work has been handed in, you cannot change who it is for or the maximum mark. You can still
+change the rest, such as the due date.
+
+## Close it
+
+Open the post and select **Close**. Parents still see it but can no longer hand in work. Work already
+handed in can still be marked and returned, but you cannot ask for it again.
+
+A closed post cannot be opened again. To let parents hand in late, move the due date instead.
+
+## Delete a draft
+
+Open the draft and select **Delete**. The draft and its files cannot be brought back. A published
+post cannot be deleted, only closed.
+
+## Related
+
+- [Mark Homework](/docs/educonnect-tutorial-mark-homework)
+- [Homework in the Parent App](/docs/shared-parent-homework)

@@ -1,36 +1,83 @@
 ---
 title: Paying Fees Online
-description: What happens when you pay a fee through the parent portal, and how to tell whether it went through.
+description: Pay a school fee in the parent app, check that it went through, send a payment slip, and open a section that an unpaid fee is holding.
 product: educonnect
 section: For parents
 order: 4
 roles:
   - parent
 sourcePaths:
+  - educonnect-public/edu-frontend/lib/pages/payments_page.dart
+  - educonnect-public/edu-frontend/lib/pages/widgets/fees_to_pay.dart
+  - educonnect-public/edu-frontend/lib/pages/charge_payment_return_page.dart
   - educonnect-public/edu-frontend/lib/pages/online_payment_return_page.dart
-lastUpdateDate: 2026-08-30
+  - educonnect-public/edu-frontend/lib/dialogs/upload_payment_slip_dialog.dart
+screenshotIds:
+  - "parent-payments"
+lastUpdateDate: 2026-12-25
 hidden: false
 ---
 
-## How online payment works
+Open **Payments** in the menu. If you have more than one child, check that the right one is selected.
 
-When you pay a fee from your dashboard, you're taken to a payment page in a new tab to enter your
-card details. Keep that tab open until the payment finishes — closing it partway through can leave
-the payment in an unclear state.
+- **Fees to pay** shows fees that are due, with the amount and the date.
+- **Payment Overview** lists your child's payments and whether each is **Paid** or **Unpaid**.
 
-## After you pay
+**Pay Online** appears beside a fee if your school takes that fee online.
 
-Once the payment completes, you're redirected back to a confirmation page showing the transaction
-ID, a masked version of the card used, and the amount charged. This confirmation is your proof of
-payment even before it shows up in your school's records.
+## Pay a fee online
 
-If your fee doesn't show as paid within a short while after a successful payment, contact your
-school's office with the **transaction ID** from the confirmation page — that's what staff use to
-look up and manually reconcile a payment that hasn't synced automatically (see
-[Accounting Workflow](/docs/shared-staff-accounting-overview) for the staff-facing side of this).
+1. Tap **Pay Online** beside the fee.
+2. Enter your card details on the payment page that opens. Keep it open until the payment finishes.
+3. Check that it worked:
+   - **In a browser**, the page says **Payment successful**, with the amount and a **Transaction ID**.
+     Keep a note of the ID. Then tap **Close Tab**.
+   - **In the phone app**, go back to the app. It says **Payment confirmed.**
 
-## Payment not showing as an option
+## If an unpaid fee is holding a section
 
-If you don't see a fee you were expecting to pay online, the school may not have enabled online
-payment for that particular fee yet — this is a per-fee setting, not something you can turn on
-yourself. Contact your school's office rather than assuming it's an app problem.
+Your school can close a section, such as homework, while a fee is unpaid. On the closed page, tap **Go
+to payments**. The fee is at the top, with **On hold until this is paid** and the sections it holds.
+
+It may have a shorter name there, such as "Tuition". Check the amount and the date.
+
+**If you see Pay Online:** pay as above. Then go back to the section and tap **Check again**. It
+usually opens within a minute. Some fees take up to 20 minutes.
+
+**If you do not see Pay Online:** your school does not take this fee online.
+
+1. Pay the way your school asks.
+2. Tap **Upload Payment Slip** beside the fee and send the slip.
+3. The section opens when the school office has recorded your payment.
+
+## Send a payment slip
+
+1. Tap **Upload Payment Slip**.
+2. Enter the amount and the payment date. Add the bank slip number if you have one.
+3. Tap **Select Slips** and choose your pictures.
+4. Tap **Submit**.
+
+You can attach up to 5 pictures, 10 MB each and 30 MB in all. The same limit applies to pictures you
+add under **Requests**. To take one out, tap the x on it.
+
+## What the messages mean
+
+| Message | What to do |
+| --- | --- |
+| **A payment for this fee is in progress** | You, or someone else on your account, started to pay. If you are not paying now, wait for the time shown and try again |
+| **Payment was not completed** or **Payment not completed** | The payment did not go through. Try again from Payments |
+| **Not confirmed yet** | Do not pay again. Look at Payments in a few minutes, or tap **Check again** |
+| **Payment not checked** | Look at Payments before you pay again |
+| **We received a payment for this fee** | Wait up to 20 minutes. If the fee is still there, ask the school office |
+
+## When to ask the school office
+
+- The page says **This may be the same as another fee in your list**. Ask which one to pay.
+- The page says **Payment received**, but the fee was already settled.
+- A fee still shows as unpaid some time after you paid. Give them the **Transaction ID**.
+- You expected to pay a fee online and there is no **Pay Online**. You can't turn this on yourself.
+
+## Related
+
+- [Homework in the Parent App](/docs/shared-parent-homework)
+- [Joining Online Classes](/docs/shared-parent-online-classes)

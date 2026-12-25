@@ -7,7 +7,7 @@ order: 130
 roles:
   - admin
   - staff
-lastUpdateDate: 2026-09-05
+lastUpdateDate: 2026-12-25
 sourcePaths:
   - attendance-web-app/edu-frontend/lib/screens/accounting/fee_setup_page.dart
 screenshotIds:
@@ -53,11 +53,32 @@ Switch **Active** off for a schedule that no longer applies. Deleting one that a
 against it is what produces the orphaned charges you then have to clear in
 [Reconciliation](/docs/educonnect-tutorial-reconciliation).
 
+## Let parents pay fees in the app
+
+Parents can pay with **Pay Online** on their Payments page once your school switches it on. It is off
+to begin with, and library fines have their own switch.
+
+1. **Finish with the older payment items first.** If your school still bills some fees that way, stop
+   using it for the same fees, and close the old ones. A fee that seems to be in both places can't be
+   paid in the app until the office sorts it out.
+2. In **Administration → Settings**, open **Payments** and turn on **Enable online payments**.
+3. Open **Accounting → Fee Setup** and select **Fees & reminders settings**, the sliders icon.
+4. Turn on **Parents can pay fees in the app** and check the **Payment provider**. If a message says
+   something is missing, contact us before you go on.
+5. Select **Save**.
+6. **Make one test payment** from a parent account, for example of a small **One-off charge**. Check that it reaches **Accounting → Online
+   Payments** and that the fee shows as paid.
+7. Then tell parents.
+
+If parents can't pay a fee in the app, they still see it when it closes a section, and can send a
+payment slip.
+
 ## What to do next
 
 - [Record payments](/docs/educonnect-tutorial-record-a-payment) as they come in.
 - Set up [discounts](/docs/educonnect-tutorial-discounts) for scholarships and sibling reductions.
-- Decide what unpaid fees do to portal access in **Accounting → Portal Access Rules**.
+- Decide what unpaid fees do to portal access in **Accounting → Portal Access Rules**. See
+  [Control What Parents Can Open](/docs/educonnect-tutorial-portal-access).
 
 ## Related
 

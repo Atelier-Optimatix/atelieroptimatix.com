@@ -1,0 +1,138 @@
+---
+title: "Tutorial: Connect Google Meet"
+description: Connect your school's Google Workspace so that EduConnect makes the Google Meet for each online class. Includes adding teachers' addresses from a file.
+product: educonnect
+section: Tutorials
+order: 245
+roles:
+  - admin
+lastUpdateDate: 2026-12-25
+sourcePaths:
+  - attendance-web-app/edu-frontend/lib/screens/online_classes/video_connection_page.dart
+  - attendance-web-app/edu-frontend/lib/screens/online_classes/video_setup_steps.dart
+  - attendance-web-app/edu-frontend/lib/screens/online_classes/host_address_import_dialog.dart
+  - attendance-web-app/edu-frontend/lib/screens/online_classes/connection_state.dart
+screenshotIds:
+  - "connect-google-meet"
+hidden: false
+---
+
+Once Google Meet is connected, teachers schedule a class and EduConnect makes the meeting for them.
+You do this once for the school.
+
+**You need:**
+
+- Google Workspace, with a **super administrator** who can approve access.
+- An EduConnect administrator, with **Homework → Homework Settings → Set up Google Meet** open.
+- A school Google address for each teacher who will hold classes.
+
+No Google Workspace? Teachers can still paste a link to a Google Meet they made themselves. See
+[Schedule and Start an Online Class](/docs/educonnect-tutorial-online-classes).
+
+## 1. Let parents in
+
+Do this first, or parents may not be able to join.
+
+1. In the [Google Admin console](https://admin.google.com), go to **Apps → Google Workspace → Google
+   Meet → Meet safety settings**.
+2. Open **Domain**. It decides who can join meetings made by your school.
+3. Allow people outside your school. Google Workspace for Education may allow only your own users to
+   begin with.
+4. To let in families who are not signed in to Google, choose the option for everyone, including
+   people without a Google Account.
+
+The teacher still has to let in people from outside the school.
+
+## 2. Tell us your Google domain
+
+This is the part after the @ in your teachers' addresses. We record it for you. Until we have, the
+page says **We need to record your school's Google domain first. Contact us.**
+
+When it is done, the card **For your Google admin** shows the **School domain**, **Client ID** and
+**Scope**. If the domain is wrong, contact us.
+
+## 3. Approve EduConnect in Google
+
+This needs a super administrator.
+
+1. In the Admin console, go to **Security → Access and data control → API controls → Manage Domain
+   Wide Delegation**.
+2. Select **Add new**.
+3. Copy the **Client ID** from the EduConnect page.
+4. Copy the **Scope** into **OAuth Scopes**. It is the only one needed.
+5. Select **Authorize**.
+
+This lets EduConnect make meetings for your teachers. It gives no access to their email, files or
+calendar. It usually works quickly, but Google says it can take up to 24 hours.
+
+## 4. Add teachers' addresses
+
+Each class is held by the teacher's own school Google address. Under **Teachers' addresses**, select
+**Add a teacher**, choose the person and enter their address.
+
+A teacher without an address here can use Google Meet only if they log in to EduConnect with their
+school Google address.
+
+## 5. Import many addresses from a file
+
+Use a web browser for this, not the phone app.
+
+1. Under **Teachers' addresses**, select **Import addresses**.
+2. Select **Download template**. The file, `google-meet-addresses.xlsx`, already lists your teachers
+   who have a login.
+3. Fill in the **School Google address** column. Do not change **Login name** or **User ID**: they
+   show who each row is for. Save the file as .xlsx or .csv.
+4. Select **Choose a file** and pick it.
+5. Check the preview. Nothing is saved yet.
+6. Select **Save**. The button says how many addresses it will save.
+
+| Preview | Meaning |
+| --- | --- |
+| **New** | This person had no address |
+| **Changed** | The old address and the new one are both shown |
+| **Unchanged** | The same address is already saved |
+| **Left out** | The row has a problem and will not be saved. The reason is shown |
+
+To correct a row that was left out, change it in the file and select **Choose another file**. Common
+reasons are an address outside your school's domain, a login name nobody has, or the same person or
+address on two rows.
+
+The import never removes an address. Anyone who is not in the file, or whose address is empty, keeps
+the one they have.
+
+If **Add a teacher** and **Import addresses** are missing, your account also needs **View users** in
+Access Control.
+
+## 6. Test and turn on
+
+1. Select **Test connection**. It can take 20 seconds. The test leaves one empty meeting that nobody
+   sees, because Google cannot delete one.
+2. When the label says **Connected**, turn on **Let teachers choose Google Meet**.
+
+| If the test says | Do this |
+| --- | --- |
+| **Your Google admin hasn't approved access yet** | Check step 3. If it was just done, wait and test again |
+| **Add at least one teacher's school Google address** | Add one in step 4 |
+| **It took too long to answer** | Try again |
+| **Something is wrong on our side** | Contact us |
+
+## 7. Tell your teachers
+
+- Sign in to Google with your school address before you start a class. Otherwise you will not be the
+  host.
+- Check each name before you let someone in.
+
+If you do not want people to join by phone call, a Google administrator can turn off **Telephony** in
+**Apps → Google Workspace → Google Meet → Meet video settings**.
+
+## Remove the connection
+
+Turn off **Let teachers choose Google Meet** first, then select **Remove connection**. The teachers'
+addresses and the last test are deleted. Classes already scheduled keep working, and your school's
+domain stays recorded.
+
+## Related
+
+- [Homework Settings](/docs/educonnect-tutorial-homework-settings)
+- Google's help: [Manage Meet settings](https://knowledge.workspace.google.com/admin/meet/manage-meet-settings)
+- Google's help: [Domain-wide delegation](https://knowledge.workspace.google.com/admin/apps/control-api-access-with-domain-wide-delegation)
