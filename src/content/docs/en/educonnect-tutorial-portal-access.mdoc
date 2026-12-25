@@ -1,0 +1,137 @@
+---
+title: "Tutorial: Control What Parents Can Open"
+description: Block or allow parts of the parent portal for one child, by hand or while a fee is unpaid. See which choice wins and how soon a section opens again.
+product: educonnect
+section: Tutorials
+order: 171
+roles:
+  - admin
+  - accountant
+lastUpdateDate: 2026-12-25
+sourcePaths:
+  - attendance-web-app/edu-frontend/lib/screens/user_management/portal_access_dialog.dart
+  - attendance-web-app/edu-frontend/lib/screens/user_management/parent_accounts_tab.dart
+  - attendance-web-app/edu-frontend/lib/screens/accounting/portal_access_rules_page.dart
+  - attendance-web-app/backend/services/portalGateService.js
+  - attendance-web-app/backend/config/portalFeatures.js
+screenshotIds:
+  - "portal-access-window"
+  - "portal-access-rule"
+hidden: false
+---
+
+You can close parts of the parent portal for a child in two ways:
+
+- **By a fee rule.** The section closes while a fee is unpaid, and opens again when it is paid.
+- **By hand**, for one child. It stays that way until someone changes it.
+
+Everything is open until your school sets something up.
+
+> Before you block a section by hand, make sure parents have the updated parent app. It
+> explains this kind of block properly. Older versions do not.
+
+## What you can block
+
+| Section | Good to know |
+| --- | --- |
+| **Exam results** | See the note on exam marks below |
+| **Attendance** | |
+| **Term reports** | |
+| **Performance analytics** | |
+| **Student handbook** | |
+| **Library** | |
+| **Health information** | |
+| **Homework & notes** | Blocking this does not block online classes |
+| **Online classes** | Blocking this does not block homework |
+
+**To hide exam marks,** block **Exam results**, **Term reports** and **Performance analytics**
+together. Marks also appear in the last two.
+
+## Block or allow a section for one child
+
+**You need:** the **Block/unblock student & parent portal access** permission.
+
+1. Open **Administration → Users** and select the **Parents** tab.
+2. Find the family and select **Choose part by part** at the end of the row.
+3. If the account has several children, pick the right one under **Child**.
+4. Set each section to one of these:
+
+   | Choice | What it does |
+   | --- | --- |
+   | **Automatic** | Follows the fee rules. This is the normal setting |
+   | **Blocked** | Closed, whether or not fees are paid |
+   | **Allowed** | Open, even while a fee is unpaid |
+
+5. Select **Save**.
+
+Each section shows **Open now** or **Blocked now**, and why: an unpaid fee, set by hand, or the whole
+portal. For a choice made by hand you also see who changed it and when. Changes are kept in the Audit
+Log.
+
+**Each choice is for one child.** Brothers and sisters on the same account are not affected.
+
+## Block or allow the whole portal
+
+Use **Whole portal** in the same window. It closes or opens every section at once.
+
+To change many children together, use **Bulk portal access** on the same tab. There, **Auto** means
+the same as **Automatic**.
+
+**Take care with Blocked for the whole portal.** A parent with one child can no longer use the app at
+all, and that includes paying in it. For an unpaid fee, use a fee rule instead, so that they can still
+pay.
+
+## Which choice wins
+
+The first line that fits decides:
+
+1. The whole portal is **Blocked**: everything is closed.
+2. The section is **Blocked**: it is closed.
+3. The section is **Allowed**: it is open, even while a fee closes the whole portal.
+4. The whole portal is **Allowed**: the section is open.
+5. Everything is **Automatic**: the fee rules decide.
+
+In short, a choice made by hand always wins over fees.
+
+## Close sections while a fee is unpaid
+
+**You need:** permission to manage fees, which administrators and accountants have.
+
+1. Open **Accounting → Portal Access Rules**.
+2. Find the fee and select **Attach**, or **Edit** if it already has a rule.
+3. Turn on **Withhold portal access while unpaid**.
+4. Under **What to withhold**, choose **Specific features** and pick them, or **The whole parent
+   portal**.
+5. Under **When to withhold it**, choose **Once the fee is overdue** or **As soon as the fee is
+   assigned**. Overdue counts the fee's grace days.
+6. Add a **Message shown to parents** if you like. Say what to do, in a friendly way.
+7. Select **Save**.
+
+Parents can still sign in, see what they owe and pay, even when a rule closes the whole portal.
+
+## When a section opens again
+
+- **After a payment** is recorded, sections closed by a fee rule open by themselves. Homework and
+  online classes can take up to a minute.
+- **A section blocked by hand** does not open after a payment. Set it back to **Automatic**.
+
+## What parents and teachers see
+
+- **Parents** see that the section is on hold, with the fee and the amount, or that it is not
+  available and to contact the school.
+- **Notifications** about homework or online classes are not sent while that section is blocked, and
+  are not sent later.
+- **Teachers** see **Blocked** beside the student in the homework list. They do not see why. They can
+  still mark work already handed in.
+
+## Find who is blocked
+
+On the **Parents** tab, use the filters **Held by a fee**, **Blocked manually** and **Allowed
+manually**. The row of a family with several children describes the first child. Open the window to
+check the others.
+
+## Related
+
+- [Set Up Fees](/docs/educonnect-tutorial-fee-setup)
+- [Add a User and Grant Access](/docs/educonnect-tutorial-users-and-access)
+- [Homework in the Parent App](/docs/shared-parent-homework)
