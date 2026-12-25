@@ -1,0 +1,148 @@
+---
+title: "Tutorial: Connect Zoom"
+description: Connect your school's Zoom account so that EduConnect makes the meeting for each online class. Includes adding teachers' Zoom addresses from a file.
+product: educonnect
+section: Tutorials
+order: 244
+roles:
+  - admin
+lastUpdateDate: 2026-12-25
+sourcePaths:
+  - attendance-web-app/edu-frontend/lib/screens/online_classes/video_connection_page.dart
+  - attendance-web-app/edu-frontend/lib/screens/online_classes/video_setup_steps.dart
+  - attendance-web-app/edu-frontend/lib/screens/online_classes/host_address_import_dialog.dart
+  - attendance-web-app/edu-frontend/lib/screens/online_classes/connection_state.dart
+screenshotIds:
+  - "connect-zoom-start"
+  - "connect-zoom-addresses"
+  - "connect-zoom-import"
+hidden: false
+---
+
+Once Zoom is connected, teachers schedule a class and EduConnect makes the Zoom meeting for them. You
+do this once for the school.
+
+**You need:**
+
+- An administrator of the school's Zoom account.
+- An EduConnect administrator, with **Homework → Homework Settings → Set up Zoom** open.
+- At least one user in the school's Zoom account to hold the classes.
+
+On Zoom's free plan a meeting ends after 40 minutes. If you cannot make the app in step 1 with your
+Zoom plan, use [pasted links](/docs/educonnect-tutorial-online-classes) instead.
+
+## 1. Make an app in Zoom
+
+Zoom changes its menus from time to time, so names may differ a little.
+
+1. Sign in at [marketplace.zoom.us](https://marketplace.zoom.us) as an administrator of the school's
+   Zoom account.
+2. Select **Developers** in the lower-left corner. This opens **Created apps**.
+3. Select the plus sign, then **Build an app**.
+4. Choose **Server-to-Server OAuth app** and select **Create**. Give it a name, for example
+   "EduConnect classes".
+5. Under **Information**, fill in the description, company name, and contact name and email.
+6. Under **Scopes**, select **Add Scopes** and add these four, and nothing else:
+   - `meeting:write:meeting:admin`
+   - `meeting:update:meeting:admin`
+   - `meeting:delete:meeting:admin`
+   - `meeting:read:meeting:admin`
+7. Under **Activation**, activate the app.
+
+You can copy the four scopes from **Steps for your Zoom admin** at the bottom of the EduConnect page.
+
+**No Server-to-Server OAuth choice?** A Zoom administrator can allow it in the Zoom web portal, under
+**User Management → Roles → Role Settings → Advanced features**. Tick **View** and **Edit** for
+**Server-to-Server OAuth app**.
+
+## 2. Copy the details into EduConnect
+
+1. In Zoom, open **App credentials**.
+2. Copy the **Account ID**, **Client ID** and **Client Secret** into the same boxes in EduConnect.
+3. Select **Save details**.
+
+{% callout type="warning" %}
+Treat the Client Secret like a password. Do not send it by email or message.
+{% /callout %}
+
+EduConnect never shows these details again. To change them, select **Replace** and enter all three.
+
+## 3. Add the Zoom addresses
+
+Each class is held by one Zoom user. Add either kind of address, or both:
+
+- **Teachers' addresses**: the address each teacher has in the school's Zoom account.
+- **Shared Zoom addresses**: users that any teacher's class may be held by. Use these when teachers
+  do not have their own.
+
+Each address holds one class at a time. For three classes at the same time, you need three.
+
+To add one teacher, select **Add a teacher**, choose the person and enter their address. To add a
+shared address, select **Add an address**.
+
+## 4. Import many addresses from a file
+
+Use a web browser for this, not the phone app.
+
+1. Under **Teachers' addresses**, select **Import addresses**.
+2. Select **Download template**. The file, `zoom-addresses.xlsx`, already lists your teachers who
+   have a login.
+3. Fill in the **Zoom address** column. Do not change **Login name** or **User ID**: they show who
+   each row is for. Save the file as .xlsx or .csv.
+4. Select **Choose a file** and pick it.
+5. Check the preview. Nothing is saved yet.
+6. Select **Save**. The button says how many addresses it will save.
+
+| Preview | Meaning |
+| --- | --- |
+| **New** | This person had no address |
+| **Changed** | The old address and the new one are both shown |
+| **Unchanged** | The same address is already saved |
+| **Left out** | The row has a problem and will not be saved. The reason is shown |
+
+To correct a row that was left out, change it in the file and select **Choose another file**. Common
+reasons are an address with a mistake in it, a login name nobody has, or the same person or address on
+two rows.
+
+The import never removes an address. Anyone who is not in the file, or whose address is empty, keeps
+the one they have.
+
+If **Add a teacher** and **Import addresses** are missing, your account also needs **View users** in
+Access Control.
+
+## 5. Test and turn on
+
+1. Select **Test connection**. It can take 20 seconds. The test makes a meeting and deletes it
+   straight away.
+2. When the label says **Connected**, turn on **Let teachers choose Zoom**.
+
+| If the test says | Do this |
+| --- | --- |
+| **Zoom didn't accept these details** | Copy all three again, and check that the app is activated |
+| **The Zoom app is missing a permission** | Add all four scopes, then test again |
+| **Add at least one email address of a user in your Zoom account** | Add a teacher's address or a shared one |
+| **It took too long to answer** | Try again |
+
+## 6. Check Zoom's own settings
+
+EduConnect asks Zoom not to record, and to keep people in a waiting room until the teacher lets them
+in. It cannot control Zoom's AI summaries. In Zoom's **Admin Center → Settings**, check that these are
+off:
+
+- **Recording & Transcript → Automatic recording**
+- **Zoom AI → Meeting summary with AI**
+
+## Change or remove the connection
+
+- **After any change to the details**, test again. Until you do, classes may not work.
+- **Moving to another Zoom account?** Finish or cancel the scheduled Zoom classes first. The new
+  account does not know the old meetings.
+- **Remove connection** deletes the Zoom details and every address on the page. Turn off **Let
+  teachers choose Zoom** first. Zoom classes already scheduled cannot be started afterwards, so finish
+  or cancel them before you remove it.
+
+## Related
+
+- [Homework Settings](/docs/educonnect-tutorial-homework-settings)
+- [Schedule and Start an Online Class](/docs/educonnect-tutorial-online-classes)
+- Zoom's help: [Server-to-Server OAuth apps](https://developers.zoom.us/docs/internal-apps/create/)

@@ -1,0 +1,109 @@
+---
+title: "Homework and Online Classes: Overview"
+description: Set homework, share notes, mark work and hold online classes, all shared with parents in their app. See who does what and where to start.
+product: educonnect
+section: Getting started
+order: 60
+roles:
+  - admin
+  - staff
+  - teacher
+lastUpdateDate: 2026-12-25
+sourcePaths:
+  - attendance-web-app/edu-frontend/lib/screens/homework/homework_list_page.dart
+  - attendance-web-app/edu-frontend/lib/navigation/routes/homework_routes.dart
+  - attendance-web-app/backend/config/lmsOptions.js
+  - attendance-web-app/backend/config/accessCatalog.js
+screenshotIds:
+  - "homework-list"
+  - "online-classes-list"
+hidden: false
+---
+
+Teachers set homework and share notes. Parents see them in the parent app and hand in their child's
+work from there. Teachers mark it on screen and send it back. Teachers can also hold online classes,
+which parents join from the same app.
+
+Children do not get a login. Everything goes through the parent's account.
+
+> Homework is off until your school turns it on, and online classes have their own switch. If you do
+> not see **Homework** in the menu, ask your administrator.
+
+## The Homework menu
+
+| Screen | What it is for | Guide |
+| --- | --- | --- |
+| **Homework** | Set homework and notes, see who has handed in, mark work | [Set Homework](/docs/educonnect-tutorial-set-homework), [Mark Homework](/docs/educonnect-tutorial-mark-homework) |
+| **Online classes** | Schedule, start, move and cancel classes | [Online Classes](/docs/educonnect-tutorial-online-classes) |
+| **Homework Settings** | Turn things on, choose reminders and limits | [Homework Settings](/docs/educonnect-tutorial-homework-settings) |
+
+## From setting to marking
+
+1. A teacher writes the homework and publishes it. Parents get a notification.
+2. The day before it is due, parents who have not handed it in get one reminder.
+3. A parent adds photos or a PDF and hands the work in.
+4. The teacher marks it and returns it, or asks for it again. The parent gets a notification.
+
+Work done on paper counts too. The teacher records it, so the child is not shown as missing.
+
+## Homework or a note?
+
+| | Homework | Note |
+| --- | --- | --- |
+| Due date | Yes | No |
+| Parents hand in work | Yes | No, it is only for reading |
+| Notification when published | Yes | No |
+
+## Ways to hold an online class
+
+The video runs in Zoom, Google Meet or Microsoft Teams, not inside EduConnect. Your school chooses
+which ways teachers can use:
+
+- **Pasted link**: the teacher makes the meeting and pastes its link. Nothing to set up.
+- **Google Meet** or **Zoom**: EduConnect makes the meeting in the school's own account. An
+  administrator connects it once.
+
+## Switching it on
+
+For the administrator:
+
+1. In [Homework Settings](/docs/educonnect-tutorial-homework-settings), turn on **Turn on Homework**.
+2. Tell teachers and parents. They will see new menu entries.
+3. When you are ready, tell parents about online classes, then turn on **Turn on online classes**.
+   Start with pasted links.
+4. If you want EduConnect to make the meetings, [connect Zoom](/docs/educonnect-tutorial-connect-zoom)
+   or [connect Google Meet](/docs/educonnect-tutorial-connect-google-meet).
+
+## Who can do what
+
+Set in **Access Control**, under **Homework & notes**. Teachers and administrators have the first
+three to begin with. Only administrators have the last.
+
+| Permission | Allows |
+| --- | --- |
+| See homework, notes & hand-in lists | Open Homework and Online classes |
+| Create, publish & close homework and notes | Set work, and schedule online classes |
+| Mark, return & excuse homework | Mark work |
+| Turn homework on & set limits | Homework Settings, Zoom and Google Meet |
+
+A teacher sees only their own classes. Only the person who made a post or scheduled a class, or an
+administrator, can change it. Any teacher of the class who may mark can mark the work, so a relief
+teacher can help.
+
+## Help on the screen
+
+- **Take the tour** (the flag) points out each part of the page. It also runs once by itself on your
+  first visit.
+- **Help** (the question mark) opens a short explanation. **Read more** brings you to this guide.
+- The small **i** icons explain a label or a choice.
+
+## Good to know
+
+- Homework marks stay in Homework. They are not added to exam results or progress reports.
+- Joining an online class does not mark attendance.
+- EduConnect never records an online class.
+
+## For parents
+
+- [Homework in the Parent App](/docs/shared-parent-homework)
+- [Joining Online Classes](/docs/shared-parent-online-classes)

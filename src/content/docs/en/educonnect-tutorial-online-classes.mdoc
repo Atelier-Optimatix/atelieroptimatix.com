@@ -1,0 +1,106 @@
+---
+title: "Tutorial: Schedule and Start an Online Class"
+description: Schedule an online class with a pasted link, Google Meet or Zoom, start it on time, and move or cancel it. Parents are told and join from their app.
+product: educonnect
+section: Tutorials
+order: 242
+roles:
+  - teacher
+  - admin
+lastUpdateDate: 2026-12-25
+sourcePaths:
+  - attendance-web-app/edu-frontend/lib/screens/online_classes/online_class_list_page.dart
+  - attendance-web-app/edu-frontend/lib/screens/online_classes/online_class_editor_page.dart
+  - attendance-web-app/edu-frontend/lib/screens/online_classes/online_class_text.dart
+  - attendance-web-app/backend/services/lms/liveRules.js
+screenshotIds:
+  - "online-classes-schedule"
+  - "online-classes-list"
+hidden: false
+---
+
+**You need:** online classes turned on by your school. If you do not see **Online classes** in the
+Homework menu, ask your administrator.
+
+## Schedule a class
+
+1. Open **Homework → Online classes** and select **Schedule a class**.
+2. Tick the class or classes, then choose the **Subject**.
+3. Write a **Title**. Parents see it, so do not put a child's name in it.
+4. Choose the **Date**, the start time and the **Length in minutes** (10 to 180). Times are Sri Lanka
+   time.
+5. Choose how it is held, if your school offers more than one way.
+6. Select **Schedule**.
+
+Parents get a notification straight away. You can schedule up to a year ahead.
+
+## Choose how it is held
+
+| Choice | What you do |
+| --- | --- |
+| **Pasted link** | Make the meeting yourself in Zoom, Google Meet or Microsoft Teams, then paste its link |
+| **Google Meet** | Nothing. The meeting is made for you in the school's Google account |
+| **Zoom** | Nothing. The meeting is made for you in the school's Zoom account |
+
+With a pasted link, turn on the waiting room or lobby in the meeting's own settings, so that you
+decide who comes in.
+
+## Start the class
+
+1. Open **Online classes** and select **Start**. The meeting opens outside the app.
+2. For Google Meet, sign in with the school Google address shown on the class. Otherwise you will not
+   be the host.
+3. Let the children in as they arrive.
+
+{% callout type="warning" %}
+Check each name before you let someone in. Children are asked to join with their own name.
+{% /callout %}
+
+If nothing opens, your browser may have stopped a pop-up. Allow pop-ups for this site, then press
+**Start** again.
+
+## When parents can join
+
+| Label | Meaning |
+| --- | --- |
+| **Upcoming** | Parents can see it, but can't join yet |
+| **Open to parents** | Parents can join now |
+| **Ended** | Parents can no longer join |
+| **Cancelled** | Parents were told, and can't join |
+
+Joining opens 10 minutes before the start, unless your school chose another time, and closes when the
+class is due to end. If you run over, children already in the meeting can stay, but nobody new can
+join from the app. To give more time, edit the length before the class ends.
+
+## Move or change a class
+
+Select **Edit**, change the title, date, time or length, then **Save changes**. Parents are told only
+if the date or time changes.
+
+The class, subject and way it is held cannot change. Cancel the class and schedule another instead.
+With a pasted link, you can paste a new link to replace the old one.
+
+## Cancel a class
+
+Select **Cancel class** and confirm. Parents are told straight away, and it cannot be undone.
+
+## If scheduling is refused
+
+| Message | What to do |
+| --- | --- |
+| **All your Zoom hosts have a class at that time** | Choose another time, or ask an administrator to add another Zoom address |
+| **Ask an admin to add your Zoom address** or **school Google address** | An administrator adds it in Homework Settings |
+| **Your school's connection … needs attention** | Ask an administrator to test the connection |
+| Zoom or Google Meet **didn't accept this or didn't answer** | Try again in a moment, or select **Paste a link instead** if it is offered |
+| **No answer came back** | Look at the list before you try again, or there may be two classes |
+
+## Good to know
+
+- Only the person who scheduled a class, or an administrator, can start, change or cancel it.
+- Joining does not mark attendance. Take it as usual.
+- Classes do not repeat by themselves. Schedule each one.
+
+## Related
+
+- [Joining Online Classes](/docs/shared-parent-online-classes), the guide for parents
+- [Homework Settings](/docs/educonnect-tutorial-homework-settings)
