@@ -1,6 +1,6 @@
 ---
 title: "Tutorial: Schedule and Start an Online Class"
-description: Schedule an online class once or every week, start it on time, and move or cancel it. Also how to add a recording for parents.
+description: Schedule an online class once or every week, start it on time, and move or cancel it. Also how to add a recording and note who came.
 product: educonnect
 section: Tutorials
 order: 242
@@ -16,12 +16,15 @@ sourcePaths:
   - attendance-web-app/edu-frontend/lib/screens/online_classes/online_class_series_page.dart
   - attendance-web-app/edu-frontend/lib/screens/online_classes/series_dates.dart
   - attendance-web-app/edu-frontend/lib/screens/online_classes/recording_dialog.dart
+  - attendance-web-app/edu-frontend/lib/screens/online_classes/online_class_attendance_page.dart
 screenshotIds:
   - "online-classes-schedule"
   - "online-classes-list"
   - "online-classes-repeat"
   - "online-classes-series"
   - "online-classes-recording"
+  - "online-classes-attendance"
+  - "online-classes-attendance-names"
 hidden: false
 ---
 
@@ -171,11 +174,55 @@ out of their app, but can't take back a link someone has already copied.
 | Zoom or Google Meet **didn't accept this or didn't answer** | Try again in a moment, or select **Paste a link instead** if it is offered |
 | **No answer came back** | Look at the list before you try again, or there may be two classes |
 
+## Take attendance
+
+You can note who came to an online class. **You need:** attendance turned on in
+[Homework Settings](/docs/educonnect-tutorial-homework-settings#attendance-for-online-classes).
+
+This is separate from the school register, and does not change it. Parents are not told.
+
+1. In **Online classes**, find the class. **Attendance** appears once it has started. If you do not see
+   it, select **Reload**.
+2. For each child, choose **Came** or **Didn't come**. Tap the chosen one again to leave it blank.
+3. Select **Save**. Nothing is kept until you do.
+
+You can change it for 14 days after the class.
+
+### Suggestions
+
+Children with the label **Suggested** probably came. **Accept suggestions** marks **Came** for all of them
+at once. Check them, then save.
+
+A suggestion is a guess. It comes from two things:
+
+- **"Opened at 15:32"**: someone tapped **Join** in the parent app. It does not show that the child stayed.
+- **"In the meeting for 38 minutes"**: a name in the Zoom or Google Meet meeting that fits the child. This
+  comes after the class has ended, and can take a few minutes to be ready.
+
+With a pasted link, there is only the first.
+
+**Ask children to join with their full name.** Then most of them are matched by themselves.
+
+### Names that fit nobody
+
+**Other names from the meeting** lists names that fit no child, or more than one. If you know who it was,
+choose the child under **Which child?** The names are not saved, so do this before you leave the page.
+
+| Message | What to do |
+| --- | --- |
+| **Names from the meeting appear after the class ends** | Come back when the class is over |
+| **The meeting's list isn't ready** | Try again in a few minutes |
+| **Ask an admin to add the attendance permission in Zoom** | An administrator can [add it](/docs/educonnect-tutorial-connect-zoom#let-zoom-help-with-attendance). You can take attendance without it |
+| **Your school's Zoom plan doesn't give a list of who came** | Mark the children yourself |
+
+The [homework report](/docs/educonnect-tutorial-homework-report) shows how many online classes each
+student came to.
+
 ## Good to know
 
 - Only the person who scheduled a class, or an administrator, can start, change or cancel it, or add
   its recording.
-- Joining does not mark attendance. Take it as usual.
+- Joining does not mark the school register. Take it as usual.
 - A school can block online classes for a child. That child's parents can't see or join them, and get
   no notifications about them.
 

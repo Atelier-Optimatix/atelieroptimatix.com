@@ -1,0 +1,125 @@
+---
+title: "Tutorial: Lesson Plans"
+description: Write and hand in a lesson plan, set homework from it, and say what was covered. For administrators, how to ask for plans, review them and see who is late.
+product: educonnect
+section: Tutorials
+order: 248
+roles:
+  - teacher
+  - admin
+lastUpdateDate: 2026-12-26
+sourcePaths:
+  - attendance-web-app/edu-frontend/lib/screens/lesson_plans/my_lesson_plans_page.dart
+  - attendance-web-app/edu-frontend/lib/screens/lesson_plans/lesson_plan_editor_page.dart
+  - attendance-web-app/edu-frontend/lib/screens/lesson_plans/lesson_plan_detail_page.dart
+  - attendance-web-app/edu-frontend/lib/screens/lesson_plans/lesson_plan_follow_up.dart
+  - attendance-web-app/edu-frontend/lib/screens/lesson_plans/lesson_plan_requirements_page.dart
+  - attendance-web-app/edu-frontend/lib/screens/lesson_plans/lesson_plan_review_page.dart
+  - attendance-web-app/edu-frontend/lib/screens/lesson_plans/lesson_plan_compliance_page.dart
+screenshotIds:
+  - "lesson-plan-editor"
+  - "lesson-plan-follow-up"
+hidden: false
+---
+
+Teachers write their plans in **My Lesson Plans**. Administrators review them and see who has handed in.
+Other teachers and parents never see a plan.
+
+## Write a plan
+
+1. Open **My Lesson Plans**. Plans your school asks for are listed as they fall due, with the deadline.
+2. Open the one you want. To write one nobody asked for, select **New lesson plan** and choose **This
+   week** or **Next week**.
+3. Choose the **Class** and the **Subject**, and fill in the sections. Those with a * must be filled in
+   before you can hand the plan in.
+4. For another class, select **Add another class or subject**. One plan can cover all your classes.
+5. Attach files if you need them: up to 5, PDF, Word, JPEG or PNG, 10 MB each. This works in a web browser
+   only, not in the phone app.
+6. Select **Submit**. If you are not ready, select **Save draft**. Nobody else sees a draft.
+
+| Label | Meaning |
+| --- | --- |
+| **Not started** | Nothing written yet |
+| **Draft** | Only you can see it |
+| **Submitted** | With the administrators |
+| **Reviewed** | An administrator has read it |
+| **Late** | Handed in after the deadline |
+
+You are told when a plan is reviewed or someone comments on it.
+
+**You can still change a plan you have handed in.** It then goes for review again.
+
+## Set homework from a plan
+
+1. Open the plan. Under the class, select **Set homework**.
+2. The class, the subject and what you wrote under homework in the plan are filled in. Write a **Title**,
+   and check the rest.
+3. Publish it, or save a draft.
+
+**Add a note** does the same for a note.
+
+The plan then lists it under **Homework and notes**, with how many have handed in. The homework has a link
+back to the plan on its **Details** tab. Only you and administrators see the link. Parents and other
+teachers do not.
+
+To take the link off, edit the homework and select the cross beside **From the lesson plan**. The homework
+itself stays.
+
+You see these buttons only if your school uses [Homework](/docs/educonnect-homework-overview).
+
+## Say what was covered
+
+From the first day of the plan, you can say how far each class got.
+
+1. Open the plan. Under the class, find **What was covered**.
+2. Choose **Covered**, **Partly** or **Not yet**.
+3. Select **Add a comment** if you like, such as "Exercise 3 is left for Monday". Whoever reviews your
+   plans sees it.
+
+Tap the chosen one again to take it back. Its comment goes too.
+
+The plan itself does not change, so it is not sent for review again. Nobody is notified.
+
+## For administrators
+
+These pages are in the **Teachers** menu.
+
+### Ask for plans
+
+1. Open **Lesson Plan Requirements** and select **New requirement**.
+2. Give it a **Title**, and choose **How often**: every week, every month or every term.
+3. Choose when it is due, and whether it is for all teachers or only some.
+4. Choose the sections teachers fill in, and which are **Required**.
+5. Select **Save**.
+
+How often can't be changed later. Turn the requirement off and make a new one instead. For plans every
+term, save the [term dates](/docs/educonnect-tutorial-holidays-and-terms#terms) first.
+
+### Review plans
+
+1. Open **Lesson Plan Reviews**. **To review** shows what is waiting.
+2. Open a plan to read it. You also see what was covered, and the homework set from it.
+3. Select **Mark reviewed**, with a note if you like. You can also tick several plans and mark them
+   together.
+
+### See who has handed in
+
+**Lesson Plan Compliance** has a row for each teacher and a column for each period: handed in, late or
+missing. Under a plan, "Covered 2 of 4" means that two of its four classes are ticked **Covered**. Point at
+it to see the rest.
+
+**Remind missing** sends a notification to teachers who have not handed in. You can also export the table.
+
+### Who can do what
+
+In **Access Control**, under **Lesson plans**:
+
+| Permission | Allows |
+| --- | --- |
+| Write & submit own lesson plans | My Lesson Plans, and what was covered. Teachers have this to begin with |
+| Review all teachers' lesson plans | Reviews and Compliance |
+| Set lesson plan requirements & deadlines | Requirements |
+
+## Related
+
+- [Set Homework or a Note](/docs/educonnect-tutorial-set-homework)

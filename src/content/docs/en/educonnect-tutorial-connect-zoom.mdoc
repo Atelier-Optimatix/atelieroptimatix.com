@@ -6,7 +6,7 @@ section: Tutorials
 order: 244
 roles:
   - admin
-lastUpdateDate: 2026-12-25
+lastUpdateDate: 2026-12-26
 sourcePaths:
   - attendance-web-app/edu-frontend/lib/screens/online_classes/video_connection_page.dart
   - attendance-web-app/edu-frontend/lib/screens/online_classes/video_setup_steps.dart
@@ -42,7 +42,7 @@ Zoom changes its menus from time to time, so names may differ a little.
 4. Choose **Server-to-Server OAuth app** and select **Create**. Give it a name, for example
    "EduConnect classes".
 5. Under **Information**, fill in the description, company name, and contact name and email.
-6. Under **Scopes**, select **Add Scopes** and add these four, and nothing else:
+6. Under **Scopes**, select **Add Scopes** and add these four. EduConnect needs no others to hold classes:
    - `meeting:write:meeting:admin`
    - `meeting:update:meeting:admin`
    - `meeting:delete:meeting:admin`
@@ -132,6 +132,30 @@ off:
 
 - **Recording & Transcript → Automatic recording**
 - **Zoom AI → Meeting summary with AI**
+
+## Let Zoom help with attendance
+
+This is optional. With one more permission, Zoom can tell EduConnect who was in a meeting, so that the
+teacher's [attendance page](/docs/educonnect-tutorial-online-classes#take-attendance) can suggest who came.
+Classes work without it.
+
+**You need:** Zoom Pro or higher, and
+[attendance turned on](/docs/educonnect-tutorial-homework-settings#attendance-for-online-classes). Tell
+parents first.
+
+1. Sign in at [marketplace.zoom.us](https://marketplace.zoom.us) as an administrator, and open the app you
+   made for EduConnect.
+2. Under **Scopes**, select **Add Scopes** and add `meeting:read:list_past_participants:admin`. Keep the
+   other four.
+3. If Zoom asks you to activate the app again, do so. The Account ID, Client ID and Client Secret should
+   stay the same.
+4. In EduConnect, open the Zoom page and select **Test connection**.
+5. It should say **Attendance permission: added**.
+
+If a class with only one child never shows a name, look in Zoom's account settings for **Show one person
+meetings and webinars on Dashboard and Reports**, and turn it on.
+
+Google Meet needs no extra permission.
 
 ## Change or remove the connection
 

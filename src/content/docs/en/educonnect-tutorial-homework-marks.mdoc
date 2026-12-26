@@ -1,0 +1,139 @@
+---
+title: "Tutorial: Homework Marks on the Report Card"
+description: Put each student's homework average on the term report, choose how much it counts, and decide whether it counts in GPA and class rank. With a worked example.
+product: educonnect
+section: Tutorials
+order: 121
+roles:
+  - admin
+  - teacher
+lastUpdateDate: 2026-12-26
+sourcePaths:
+  - attendance-web-app/edu-frontend/lib/screens/exams/homework_marks_page.dart
+  - attendance-web-app/edu-frontend/lib/screens/settings/cards/report_card_settings_card.dart
+  - attendance-web-app/backend/services/termHomework.js
+  - attendance-web-app/backend/services/homeworkRank.js
+  - attendance-web-app/backend/services/lms/termMarks.js
+screenshotIds:
+  - "homework-marks"
+  - "homework-marks-settings"
+  - "parent-report-homework"
+hidden: false
+---
+
+Term reports can show how each student did in homework. Your school decides how much it counts:
+
+| Choice | What the report shows |
+| --- | --- |
+| Off | Nothing about homework. This is the setting to begin with |
+| On, with a weight of 0 | The homework average and how much was handed in |
+| On, with a weight above 0 | Also an **Overall** for each subject: exam and homework together |
+| Also counted in GPA and class rank | GPA and rank use the Overall instead of the exam mark |
+
+Nothing reaches a report by itself. A teacher checks the marks and saves them for each class.
+
+## How the average is worked out
+
+- It is the average of returned homework that has a mark, due in the term. Each homework counts the same.
+- It needs **at least 3 marks**. With fewer, the report says **Not enough marks**.
+- Missing homework is not a zero. The report shows it beside the average, such as "8 of 10 handed in".
+- Excused homework is left out. Work asked for again counts as not handed in until it comes back.
+- Only homework whose due date has passed is counted.
+- A student who changed class has the homework of both classes, on the page of the class they are in now.
+
+## For administrators: turn it on
+
+{% callout type="warning" %}
+**Tell parents first**, above all if homework will count in GPA and class rank. Homework may be done with
+help at home. Turn counting on at the start of a term, not in the middle.
+{% /callout %}
+
+1. Check that the [term dates](/docs/educonnect-tutorial-holidays-and-terms#terms) are saved. The marks
+   are for homework due between them.
+2. Open **Administration → Settings**, select **Exams & Reports** and find **Report Card**.
+3. Turn on **Homework marks on the report**.
+4. Enter the **Weight of homework**, from 0 to 50. At 0, only the average is shown.
+5. To go further, turn on **Count homework in GPA and class rank**. First make sure parents have the
+   updated parent app. Older versions show the new figures without saying that homework is in them.
+6. Select **Save** in the same card.
+
+A new weight changes a report only when its class is saved again. Turning homework marks off hides them
+on every report, also on published ones.
+
+## For teachers: save the marks
+
+Do this at the end of the term, when the homework is marked and returned.
+
+1. Open **Exams → Progress Reports** and choose the class.
+2. Select **Homework marks**. Check the **Term**.
+3. Look through the table. Under each average is how much was handed in.
+4. To leave a subject off the reports, untick it beside **On the reports**.
+5. Select **Save to reports**.
+
+Parents see the marks once the reports are [published](/docs/educonnect-tutorial-progress-reports). If
+they are published already, parents see what you save at once, and you are asked first.
+
+**No exam subject is called …** means the names differ, such as "Maths" and "Mathematics". The homework
+then gets its own row on the report, without an Overall.
+
+### If marks change later
+
+Reports keep what you saved. To bring them up to date:
+
+1. Open **Homework marks** again and select **Work out again**. Nothing is saved yet.
+2. Where a mark differs, what the report says now is under it.
+3. Select **Save to reports**, or **Keep the saved marks**.
+
+## A worked example
+
+The school gives homework a weight of 20%, so the exam counts 80%.
+
+Amal has 62% in the Mathematics exam and a homework average of 90%.
+
+- Exam: 62 × 80% = 49.6
+- Homework: 90 × 20% = 18
+- **Overall: 49.6 + 18 = 67.6%**
+
+If homework does **not** count in GPA and rank, the Overall is only shown. Nothing else changes.
+
+If it **does** count, 67.6% is used in place of 62%. In a school where 65% and over is a B worth 3 points,
+and 50% and over is a C worth 2, Amal's Mathematics moves from a C to a B, and the GPA goes up with it.
+
+The rank can move too. Here are three students, with Mathematics only:
+
+| Student | Exam | Homework average | Overall | Rank by exam | Rank with homework |
+| --- | --- | --- | --- | --- | --- |
+| Bimal | 70% | 40% | 64% | 1 | 3 |
+| Chamari | 69% | 100% | 75.2% | 2 | 1 |
+| Amal | 62% | 90% | 67.6% | 3 | 2 |
+
+Good to know:
+
+- A subject without a homework average keeps its exam mark.
+- A student who was absent from the exam keeps the zero. Homework does not lift it.
+- Exam marks, totals and percentages on the report never change.
+
+The report says **GPA and rank include homework (20%)** under the marks.
+
+## Why is the rank missing?
+
+This is only about schools that count homework in GPA and rank.
+
+A rank is fair only when everyone in it was worked out in the same way. So once the first class has saved
+its homework marks, there is **no rank until every class in that rank has saved** with the same weight. If
+your school ranks the whole grade, that means every class in the grade.
+
+- The Homework marks page and the staff view of the report say **Waiting for homework marks** and name
+  the classes.
+- Parents do not see which classes are missing.
+- If the weight was changed after some classes saved, those classes must save again.
+- If a student joined after the class was saved, save the class again.
+
+Parents see no GPA or rank for that exam until the report is published, even if the exam results are out.
+Otherwise the figures could change after they had seen them.
+
+## Related
+
+- [Write and Publish Progress Reports](/docs/educonnect-tutorial-progress-reports)
+- [Homework Report](/docs/educonnect-tutorial-homework-report), to see who is missing work during the term
+- [Progress Reports & the Handbook](/docs/shared-parent-progress-reports), what parents see
