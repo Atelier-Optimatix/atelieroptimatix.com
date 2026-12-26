@@ -7,7 +7,7 @@ order: 50
 roles:
   - admin
   - staff
-lastUpdateDate: 2026-10-21
+lastUpdateDate: 2026-12-25
 sourcePaths:
   - attendance-web-app/backend/config/libraryOptions.js
   - attendance-web-app/edu-frontend/lib/screens/library/library_settings_page.dart
@@ -92,9 +92,13 @@ Open **Library → Library Settings** (needs the settings permission).
   which makes looking someone up by name need an override.
 - **Charge library fines**: see [Fines](/docs/educonnect-library-fines). Off until you opt in.
 - **Holds**: whether borrowers can reserve, holds per borrower, and school days to collect.
-- **Parent portal**: show the library to parents, let them reserve, let them pay fines online.
+- **Parent portal**: show the library to parents, let them reserve, let them pay fines online. The
+  library is hidden from parents until you turn it on. To reserve, **Let borrowers reserve books** under
+  **Holds** must be on as well. See
+  [The School Library in the Parent App](/docs/educonnect-library-portal).
 - **Overdue reminders**: a weekly push at 7 am to every borrower with an overdue book (a student's
-  parents, or the teacher). Off by default.
+  parents, or the teacher). Parents get it only if you show the library in the parent portal. Off by
+  default.
 - **ISBN lookup**: adds a **Look up** button to the add-book form. It sends the ISBN to Open Library,
   so it is off until you opt in.
 - **Barcode labels**: the **Label prefix** (default `LIB`, giving `LIB000001`, `LIB000002` and so
