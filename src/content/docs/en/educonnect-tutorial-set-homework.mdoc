@@ -1,21 +1,25 @@
 ---
 title: "Tutorial: Set Homework or a Note"
-description: Write homework or a note, choose the class and due date, attach files, and publish it to parents. Also how to edit or close it later.
+description: Write homework or a note, or start from an earlier one. Choose the class and due date, add files or a rubric, and publish it to parents.
 product: educonnect
 section: Tutorials
 order: 240
 roles:
   - teacher
   - admin
-lastUpdateDate: 2026-12-25
+lastUpdateDate: 2026-12-26
 sourcePaths:
   - attendance-web-app/edu-frontend/lib/screens/homework/homework_editor_page.dart
   - attendance-web-app/edu-frontend/lib/screens/homework/homework_form_fields.dart
   - attendance-web-app/edu-frontend/lib/screens/homework/homework_list_page.dart
   - attendance-web-app/backend/services/lms/staffPostService.js
+  - attendance-web-app/edu-frontend/lib/screens/homework/homework_copy_picker.dart
+  - attendance-web-app/edu-frontend/lib/screens/homework/homework_rubric.dart
 screenshotIds:
   - "homework-new-post"
   - "homework-list"
+  - "homework-earlier-post"
+  - "homework-rubric"
 hidden: false
 ---
 
@@ -29,7 +33,8 @@ classes yet**, ask an administrator to add you to the timetable.
 3. Under **Select Class**, tick one or more classes. Then choose the **Subject**.
 4. Write a **Title** and the **Instructions**.
 5. Choose the **Due date** and the **Due time**.
-6. Enter a **Maximum mark**, or leave it empty to give comments only.
+6. Enter a **Maximum mark**, or leave it empty to give comments only. You can also
+   [mark with a rubric](#mark-with-a-rubric).
 7. Leave **Accept late work** on to let parents hand in after the due date. That work is marked as
    late. Turn it off, and nothing can be handed in after the due date.
 8. Add files or links if you need them.
@@ -43,6 +48,38 @@ choose **Edit** or **Publish**.
 {% callout type="warning" %}
 Publishing cannot be undone. You can edit or close the homework later, but not take it back.
 {% /callout %}
+
+## Start from an earlier post
+
+You can use homework or a note again, for another class or another year.
+
+- **From a new post:** select **Start from an earlier post** at the top. **My posts** has everything you
+  published, from every year. **Class posts** has what was posted to your classes in the **School year**
+  you choose. Select one.
+- **From the post itself:** open it and select **Copy**.
+
+You get a new draft with the same text, subject, links, files, maximum mark and rubric. Choose who it
+is for and when it is due, then publish it. The earlier post does not change, and no student's work or
+marks are copied.
+
+Remove a copied file or change the text if you need to. A draft can't be copied.
+
+## Mark with a rubric
+
+A rubric lists what you look for, with points for each level. You then mark by tapping, and the points
+add up. It is optional, and only for homework.
+
+1. Select **Add a rubric**.
+2. Write **What you look for**, such as "Working shown".
+3. Name each level and give it **Points**, such as None 0, Some 2 and Clear 4. Select **Add a level** for
+   more. A part can have 2 to 5 levels.
+4. Select **Add a part** for the next thing you look for. You can have up to 6 parts.
+
+The best level of each part adds up to the **Maximum mark**, so you do not enter one.
+
+Parents see the rubric with the homework, under **How it is marked**.
+
+Once any work has been handed in, the rubric can't be changed. To use a rubric again, copy the homework.
 
 ## Set work for a subject group
 
@@ -77,7 +114,7 @@ The Homework list shows each post with its class, due date and label. Use **Clas
 
 Open the post and select **Edit**, then **Save changes**. Parents see the new version straight away.
 
-Once any work has been handed in, you cannot change who it is for or the maximum mark. You can still
+Once any work has been handed in, you cannot change who it is for, the maximum mark or the rubric. You can still
 change the rest, such as the due date.
 
 ## Close it
@@ -95,4 +132,5 @@ post cannot be deleted, only closed.
 ## Related
 
 - [Mark Homework](/docs/educonnect-tutorial-mark-homework)
+- [Homework Report](/docs/educonnect-tutorial-homework-report)
 - [Homework in the Parent App](/docs/shared-parent-homework)

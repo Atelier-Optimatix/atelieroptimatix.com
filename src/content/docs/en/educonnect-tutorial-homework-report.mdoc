@@ -1,0 +1,78 @@
+---
+title: "Tutorial: Homework Report"
+description: See who hands in homework, who is missing work, and how much is set in each subject, for one class or subject group.
+product: educonnect
+section: Tutorials
+order: 246
+roles:
+  - teacher
+  - admin
+lastUpdateDate: 2026-12-26
+sourcePaths:
+  - attendance-web-app/edu-frontend/lib/screens/homework/homework_report_page.dart
+  - attendance-web-app/edu-frontend/lib/screens/homework/homework_report_table.dart
+  - attendance-web-app/backend/services/lms/homeworkReportRules.js
+screenshotIds:
+  - "homework-report-students"
+  - "homework-report-subjects"
+hidden: false
+---
+
+**You need:** permission to see homework, which teachers and administrators have. Teachers see their own
+classes. Administrators see every class. Parents never see this report.
+
+## Open the report
+
+1. Open **Homework → Homework report**.
+2. Choose a **Class or group**.
+3. Choose a **Subject** if you want only one.
+
+It shows the current term. For other dates, set **From** and **To**: up to 130 days, in one school year.
+**Current term** takes you back.
+
+Only homework whose due date has passed is counted. Drafts and notes are not.
+
+## Students
+
+One row for each student. Press a heading to sort by it. For example, press **Missing** to see first who
+is missing the most.
+
+| Column | What it counts |
+| --- | --- |
+| **Set** | Homework due while the student was in the class |
+| **Handed in** | On time, late or on paper |
+| **Late** | How many of those came after the due time |
+| **Missing** | The due time has passed, and nothing was handed in |
+| **Asked again** | Waiting for the family to do it again |
+| **Excused** | Not counted as set |
+| **Average** | The average percentage of returned work with a mark. Blank if there are fewer than 3 marks |
+
+A student who joined late is not shown as missing work that was due before they came.
+
+**Blocked** beside a name means the school has blocked homework for that student's parents, so they
+can't hand in. Missing work may also date from an earlier time when it was blocked. Check before you
+speak to the family.
+
+## Subjects
+
+How much homework was due in each subject, week by week. Use it to see if a class is getting too much in
+one week, or none in a subject.
+
+## Save it as an Excel file
+
+Select **Download**. The file has both tables, with the same numbers as on the page. It has students'
+names in it, so keep it safe.
+
+## Good to know
+
+- The numbers can be up to 5 minutes old. The page says when they were worked out.
+- **"Homework from 2 subject groups you don't teach isn't included"**: you see only what you teach.
+  Another teacher or an administrator may see more.
+- **"This school has no class history for this year"**: today's class list was used. Students who joined
+  late may then show work as missing that was due before they came.
+- These marks are not added to exam results or progress reports.
+
+## Related
+
+- [Mark Homework](/docs/educonnect-tutorial-mark-homework)
+- [Homework and Online Classes: Overview](/docs/educonnect-homework-overview)

@@ -1,22 +1,25 @@
 ---
 title: "Tutorial: Mark and Return Homework"
-description: See who has handed in, mark the work on screen, and return it to the parent. Also how to ask for it again, record paper work or excuse a student.
+description: See who has handed in, mark the work on screen with a mark or a rubric, use saved comments, and return it. Also how to ask for work again or excuse a student.
 product: educonnect
 section: Tutorials
 order: 241
 roles:
   - teacher
   - admin
-lastUpdateDate: 2026-12-25
+lastUpdateDate: 2026-12-26
 sourcePaths:
   - attendance-web-app/edu-frontend/lib/screens/homework/homework_post_page.dart
   - attendance-web-app/edu-frontend/lib/screens/homework/homework_roster.dart
   - attendance-web-app/edu-frontend/lib/screens/homework/homework_work_page.dart
   - attendance-web-app/edu-frontend/lib/screens/homework/homework_marking.dart
   - attendance-web-app/backend/services/lms/statusRules.js
+  - attendance-web-app/edu-frontend/lib/screens/homework/homework_saved_comments.dart
 screenshotIds:
   - "homework-hand-ins"
   - "homework-marking"
+  - "homework-marking-rubric"
+  - "homework-saved-comments"
 hidden: false
 ---
 
@@ -53,12 +56,38 @@ tell you about online classes.
 1. Select the student's row.
 2. Look at the work. Open a photo to zoom in or turn it. A PDF opens outside the app.
 3. Enter the mark, if the homework has a maximum mark. Half marks and up to 2 decimal places are fine.
+   If it has a rubric, [tap the levels](#mark-with-a-rubric) instead.
 4. Write a **Comment for the parent**.
 5. Select **Return**.
 
 The parent sees the mark and comment, and gets a notification. Until then they see nothing.
 
 **Next student** takes you straight to the next piece of work that is waiting.
+
+## Mark with a rubric
+
+If the homework has a rubric, tap one level for each part, such as **Clear · 4**. The mark adds up as
+you go. Tap a level again to take it off.
+
+Every part needs a level. To give a mark of your own, select **Enter a mark instead**. The parent then
+sees the mark, but no levels. **Use the rubric** takes you back.
+
+When you return the work, the parent sees the mark and the level for each part.
+
+To add a rubric to homework, see
+[Set Homework or a Note](/docs/educonnect-tutorial-set-homework#mark-with-a-rubric).
+
+## Use a comment again
+
+- **Save this comment** keeps what is in the comment box. Check the text first and leave out the
+  child's name, because you will use it for others. Then select **Save**.
+- **Saved comments** opens your list. Select one, and it is added below what you have written. You can
+  still change it before you return the work.
+
+To change or remove a saved comment, open the list, select the three dots beside it, then **Edit** or
+**Delete**. Work already marked with it keeps its comment.
+
+Only you see your list. It holds up to 100 comments.
 
 ## Correct a mark
 
@@ -93,4 +122,5 @@ work before you send them.
 ## Related
 
 - [Set Homework or a Note](/docs/educonnect-tutorial-set-homework)
+- [Homework Report](/docs/educonnect-tutorial-homework-report)
 - [Homework in the Parent App](/docs/shared-parent-homework)
