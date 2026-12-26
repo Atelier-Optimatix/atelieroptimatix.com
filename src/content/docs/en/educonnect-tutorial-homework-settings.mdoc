@@ -1,12 +1,12 @@
 ---
 title: "Tutorial: Homework Settings"
-description: Turn on homework and online classes for your school, set reminders and file limits, and choose how teachers can hold online classes.
+description: Turn on homework and online classes for your school, set reminders and file limits, choose how classes are held, and decide about recordings.
 product: educonnect
 section: Tutorials
 order: 243
 roles:
   - admin
-lastUpdateDate: 2026-12-25
+lastUpdateDate: 2026-12-26
 sourcePaths:
   - attendance-web-app/edu-frontend/lib/screens/homework/homework_settings_page.dart
   - attendance-web-app/edu-frontend/lib/screens/online_classes/online_class_settings_card.dart
@@ -67,6 +67,22 @@ Turning a way off stops new classes only. Classes already scheduled keep working
 | **Parents can join** | How early **Join** works, up to 30 minutes before the start | 10 minutes before |
 | **Remind parents before a class** | One notification before each class | On |
 | **Reminder** | How long before the class it is sent, from 10 to 120 minutes | 30 minutes before |
+
+## Recordings
+
+**Show recordings to parents** lets parents watch a recording of a class. A teacher adds the link after
+the class. EduConnect never records one. It is off to begin with.
+
+Do these first, in this order:
+
+1. **Ask the families to agree.** A recording shows other people's children.
+2. **Make sure parents have the updated parent app.** Older versions have no place for recordings.
+3. **Decide who can open the videos**, in Zoom or Google Drive. EduConnect can't limit that.
+
+Then turn on **Show recordings to parents**, and select **They have agreed**.
+
+Turning it off hides all recordings from parents at once. The links are kept, and teachers can still
+remove them. Teachers add a recording [from the class](/docs/educonnect-tutorial-online-classes#add-a-recording).
 
 ## Turning online classes off
 

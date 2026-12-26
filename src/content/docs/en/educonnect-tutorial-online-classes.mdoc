@@ -1,21 +1,27 @@
 ---
 title: "Tutorial: Schedule and Start an Online Class"
-description: Schedule an online class with a pasted link, Google Meet or Zoom, start it on time, and move or cancel it. Parents are told and join from their app.
+description: Schedule an online class once or every week, start it on time, and move or cancel it. Also how to add a recording for parents.
 product: educonnect
 section: Tutorials
 order: 242
 roles:
   - teacher
   - admin
-lastUpdateDate: 2026-12-25
+lastUpdateDate: 2026-12-26
 sourcePaths:
   - attendance-web-app/edu-frontend/lib/screens/online_classes/online_class_list_page.dart
   - attendance-web-app/edu-frontend/lib/screens/online_classes/online_class_editor_page.dart
   - attendance-web-app/edu-frontend/lib/screens/online_classes/online_class_text.dart
   - attendance-web-app/backend/services/lms/liveRules.js
+  - attendance-web-app/edu-frontend/lib/screens/online_classes/online_class_series_page.dart
+  - attendance-web-app/edu-frontend/lib/screens/online_classes/series_dates.dart
+  - attendance-web-app/edu-frontend/lib/screens/online_classes/recording_dialog.dart
 screenshotIds:
   - "online-classes-schedule"
   - "online-classes-list"
+  - "online-classes-repeat"
+  - "online-classes-series"
+  - "online-classes-recording"
 hidden: false
 ---
 
@@ -33,6 +39,42 @@ Homework menu, ask your administrator.
 6. Select **Schedule**.
 
 Parents get a notification straight away. You can schedule up to a year ahead.
+
+## Repeat a class every week
+
+{% callout type="warning" %}
+Save the dates of **all this year's terms** first. Classes can only be planned up to the end of the last
+term that is saved. With only Term 1 saved, you can't go past Term 1. An administrator does this: see
+[Terms](/docs/educonnect-tutorial-holidays-and-terms#terms).
+{% /callout %}
+
+1. Select **Schedule a class** and fill in the form as usual.
+2. Turn on **Repeat every week**.
+3. Choose the **First date**, the **Last date** and the days, **Mon** to **Sun**.
+4. Select **Show the dates**. Days when the school is closed are not ticked, and say why. Untick any
+   other date you don't want.
+5. Select the button that says how many will be made, such as **Schedule 12 classes**.
+6. Keep the page open until it says **Finished**. The classes are made one at a time.
+
+You can plan 2 to 40 classes at once. They all have the same time, length and class. A pasted link is
+used for every one of them. With Google Meet or Zoom, each class gets its own meeting.
+
+Parents are told once, when all of them are made. They still get the usual reminder before each class.
+
+### If it stops before the end
+
+- **You left the page:** the classes already made are fine, and the rest wait. Open **Online classes**
+  and select **Continue** at the top.
+- **One date says Failed:** the reason is beside it. Put it right if you can, then select **Try again**.
+- **"Zoom's limit for today has been reached":** Zoom allows only so many changes in a day. Select
+  **Continue** tomorrow.
+- **You don't want the rest:** select **Stop**. Classes already made stay. You can't go on with the rest
+  afterwards.
+
+### Find the dates again
+
+Classes in a series have the label **Repeats**. Select **All dates** on one of them to see every date and
+how it went.
 
 ## Choose how it is held
 
@@ -84,6 +126,41 @@ With a pasted link, you can paste a new link to replace the old one.
 
 Select **Cancel class** and confirm. Parents are told straight away, and it cannot be undone.
 
+## Change or cancel a repeating class
+
+Select **Edit** or **Cancel class** on one of the classes. You are asked which ones you mean:
+
+| Choice | What happens |
+| --- | --- |
+| **Only this class** | The others stay as they are |
+| **This and later classes** | This one and every later one in the series |
+
+For **This and later classes**, you can change the title, start time, length and pasted link. Then
+select **Change these classes** and keep the page open until it has finished. The days stay the same. To
+move the class to another day, cancel these classes and schedule new ones.
+
+Parents are told once, and only if the time changes or the classes are cancelled.
+
+If you see **Finish or stop the last change to this series first**, select **See what is left**. If some
+dates failed, try them again before you change the series. You can't afterwards.
+
+## Add a recording
+
+EduConnect never records a class. If you recorded it in Zoom or Google Meet, you can give parents the
+link. **You need:** recordings turned on in
+[Homework Settings](/docs/educonnect-tutorial-homework-settings#recordings).
+
+1. **Limit who can open the video**, in Zoom or Google Drive. Anyone with the link may be able to watch,
+   and it shows other people's children.
+2. In **Online classes**, select **Past** and find the class.
+3. Select **Add recording**, paste the **Link to the recording** and select **Save**.
+
+Parents of that class get one notification and can watch it in their app. The class now has the label
+**Recording**.
+
+Use **Replace recording** to change the link. Parents are not told again. **Remove recording** takes it
+out of their app, but can't take back a link someone has already copied.
+
 ## If scheduling is refused
 
 | Message | What to do |
@@ -96,11 +173,11 @@ Select **Cancel class** and confirm. Parents are told straight away, and it cann
 
 ## Good to know
 
-- Only the person who scheduled a class, or an administrator, can start, change or cancel it.
+- Only the person who scheduled a class, or an administrator, can start, change or cancel it, or add
+  its recording.
 - Joining does not mark attendance. Take it as usual.
 - A school can block online classes for a child. That child's parents can't see or join them, and get
   no notifications about them.
-- Classes do not repeat by themselves. Schedule each one.
 
 ## Related
 
