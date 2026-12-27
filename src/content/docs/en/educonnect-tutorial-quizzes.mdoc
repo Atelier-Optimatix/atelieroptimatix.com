@@ -1,0 +1,153 @@
+---
+title: "Tutorial: Quizzes"
+description: Make a practice or graded quiz, run it in class with a start code, check short answers, give extra time, and put a wrong question right.
+product: educonnect
+section: Tutorials
+order: 250
+roles:
+  - teacher
+  - admin
+lastUpdateDate: 2026-12-27
+sourcePaths:
+  - attendance-web-app/edu-frontend/lib/screens/quizzes/quiz_list_page.dart
+  - attendance-web-app/edu-frontend/lib/screens/quizzes/quiz_editor_page.dart
+  - attendance-web-app/edu-frontend/lib/screens/quizzes/quiz_page.dart
+  - attendance-web-app/edu-frontend/lib/screens/quizzes/quiz_check_page.dart
+  - attendance-web-app/edu-frontend/lib/screens/quizzes/quiz_correction.dart
+  - attendance-web-app/edu-frontend/lib/screens/quizzes/quiz_attempt_page.dart
+  - attendance-web-app/backend/services/lms/quizzes/quizRules.js
+screenshotIds:
+  - "quizzes-list"
+  - "quizzes-graded"
+  - "quizzes-start-code"
+  - "quizzes-results"
+  - "quizzes-check"
+hidden: false
+---
+
+Students take quizzes on the learning website. Most answers are marked for you, as soon as the quiz is
+handed in.
+
+**You need:** quizzes turned on by your school, and students who can
+[sign in](/docs/educonnect-tutorial-student-sign-ins). If you do not see **Homework → Quizzes**, ask your
+administrator.
+
+{% callout type="warning" %}
+**Try a practice quiz with the class well before your first graded one.** You find out who can't sign in
+yet, and the students learn how it works, while nothing is at stake.
+{% /callout %}
+
+## Practice or graded?
+
+| | Practice | Graded |
+| --- | --- | --- |
+| Tries | As many as they like | 1 to 3 |
+| Time limit | No | If you want one, 5 to 180 minutes |
+| Start code | No | If you want one |
+| Answers shown | Straight after handing in | You choose |
+| Counts in the homework average | Never | If you turn it on |
+
+**A quiz at home can't be supervised.** A child may get help, look things up or let someone else answer.
+Use practice quizzes at home, and do graded ones in class with a start code. EduConnect does not use
+cameras or watch what else students do.
+
+## Make a quiz
+
+1. Open **Homework → Quizzes** and select **New quiz**.
+2. Choose **Practice** or **Graded**.
+3. Choose the class or classes and the **Subject**, and write a **Title**.
+4. Select **Add from the question bank** or **Write a question**. A new question goes into the
+   [question bank](/docs/educonnect-tutorial-question-bank) too.
+5. Choose when it **Opens on** and **Closes on**.
+6. For a graded quiz, set the choices below.
+7. Select **Preview** to see it as a student would.
+8. Select **Save draft**. Students don't see it yet.
+9. On the quiz's own page, select **Publish**. Parents get a notification.
+
+{% callout type="note" %}
+Once published, the questions, class, subject and time limit can't change. You can still change the title
+and the closing time, and you can [put a wrong question right](#put-a-wrong-question-right).
+{% /callout %}
+
+### Choices for a graded quiz
+
+- **Attempts**, and with more than one, whether the best or the last counts.
+- **Time limit**: the clock starts when the student starts. It keeps running if they close the page.
+- **Start code**: nobody can start until you read it out.
+- **Show answers**: after handing in, after the quiz closes, or never.
+- **Count in the homework average**: the quiz then counts as one piece of homework on the
+  [term report](/docs/educonnect-tutorial-homework-marks).
+
+You can also turn on **Shuffle the questions** and **Shuffle the choices**.
+
+### When students see their score
+
+**A score stays hidden until the answers may be shown.** You see each score at once. This is on purpose:
+a score can give an answer away to those who have not finished.
+
+| Show answers | The student sees the score | The student sees the answers |
+| --- | --- | --- |
+| **After handing in** | Straight away | Straight away |
+| **After the quiz closes** | After it closes | After it closes |
+| **Never** | After it closes | Never |
+
+A score also waits while a short answer still needs your mark. Tell students this before they ask.
+
+## Run a graded quiz in class
+
+1. **The day before**, check that everyone can sign in. Ask who has forgotten their PIN.
+2. **5 to 10 minutes before**, ask the class to sign in and open the quiz. If a whole year group signs in
+   during the same minute, some have to wait.
+3. Open the quiz's page. The **Start code** is there in large letters.
+4. When everyone is ready, read the code out. They type it and select **Start**.
+5. When the time is up, each quiz is handed in by itself, with the answers saved so far.
+
+If a device fails, the student can sign in on another one and carry on. Their answers are saved, but the
+time keeps running.
+
+To end a quiz early for everyone, select **Close now**. Students get 30 seconds to finish.
+
+## See the results
+
+Open the quiz. The **Students** tab shows each score, the time taken and who has not taken it. Select a
+student to see their answers. The **Questions** tab shows how many got each one right, such as "8 of 30 got
+question 4 right".
+
+**Can still change** beside a score means that an answer still needs checking.
+
+## Check short answers
+
+A short answer that matches none of yours waits for you.
+
+1. Select **Check answers**.
+2. For each answer, choose **Wrong**, **Half**, **Right** or **Other mark**. It is saved at once, and the
+   next one opens.
+3. If an answer is right after all, select **Accept this answer for everyone**. Every student who wrote it
+   gets the mark.
+
+You can stop at any time and come back.
+
+## Give a student extra time
+
+On the **Students** tab, select the clock with a plus beside the student, and choose **25%**, **50%** or
+**100%**. You can do this before they start or while they are taking it. Nobody is told why, and other
+students can't see it.
+
+## Put a wrong question right
+
+1. Open the **Questions** tab and open the question.
+2. Select **Correct the answer**, or **Give everyone the mark**.
+3. Confirm. Every attempt is marked again.
+
+Scores that students have already seen can change, so tell the class.
+
+## Questions from students
+
+If your school uses [questions to the teacher](/docs/educonnect-tutorial-questions-to-teacher), students
+can ask about a quiz once its result shows.
+
+## Related
+
+- [The Question Bank](/docs/educonnect-tutorial-question-bank)
+- [Quizzes in the Parent App](/docs/shared-parent-quizzes)
+- [Your Learning Website](/docs/shared-student-learning-website), for students

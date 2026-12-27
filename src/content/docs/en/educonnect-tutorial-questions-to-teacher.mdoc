@@ -1,0 +1,93 @@
+---
+title: "Tutorial: Answer Questions from Students and Parents"
+description: Read and answer questions about homework, notes and quizzes, say that no answer is needed, report a message, and close a conversation.
+product: educonnect
+section: Tutorials
+order: 252
+roles:
+  - teacher
+  - admin
+lastUpdateDate: 2026-12-27
+sourcePaths:
+  - attendance-web-app/edu-frontend/lib/screens/questions/question_list_page.dart
+  - attendance-web-app/edu-frontend/lib/screens/questions/question_thread_page.dart
+  - attendance-web-app/edu-frontend/lib/screens/questions/thread_messages.dart
+  - attendance-web-app/backend/services/lms/threads/threads.js
+screenshotIds:
+  - "questions-list"
+  - "questions-conversation"
+hidden: false
+---
+
+Students and parents can ask about a homework, a note or a quiz. Each student has one conversation for each
+of them.
+
+**You need:** questions turned on by your school. If you do not see **Homework → Questions**, ask your
+administrator.
+
+{% callout type="warning" %}
+**The student, their parents and all the teachers of the class read every message.** You are never alone
+with a student in a conversation. A message can't be changed or taken back.
+{% /callout %}
+
+**This is not for emergencies.** Families see your school's own text about who to call first.
+
+## Find the questions
+
+Open **Homework → Questions**.
+
+- **Waiting** has the questions nobody has answered yet. **All** has the others too.
+- **On my homework** shows only those about work you set. The number in the menu counts these.
+
+You can also open them from the work itself: select **Questions** on a homework, a note, a quiz or a
+student's work.
+
+Any teacher of the class can answer. An administrator sees only questions about homework they set. For
+others, see [Reports and Oversight](/docs/educonnect-tutorial-question-reports).
+
+## Answer
+
+1. Open the conversation.
+2. Write **Your answer**, up to 1,000 characters, and select **Send**.
+
+Only a student or a parent can start a conversation. Text only: there are no pictures or files.
+
+**You can answer at any time.** Parents are notified only during your school's hours, on school days. They
+see those hours too, so nobody expects an answer in the evening.
+
+If a colleague has just answered, you see their message first. Read it, then send yours if it is still
+needed.
+
+If a message needs no reply, such as "thank you", select **No answer needed**. It leaves the waiting list.
+
+## If a message is not right
+
+Select the three dots beside it, then **Report**. Say what is wrong if you like. The school office looks at
+it, and nobody in the conversation is told.
+
+{% callout type="warning" %}
+If you are worried about a child's safety, do not wait for the report to be read. Follow your school's own
+rules, and speak to the person responsible straight away.
+{% /callout %}
+
+## Close a conversation
+
+Select **Close**, then **Close for good**. Nobody can write there any more, and it can't be opened again.
+Everyone can still read it.
+
+Conversations also close by themselves: 14 days after homework was due, 14 days after a quiz closes, and
+for a note 14 days after you close the note or at the end of the school year. If you give homework back
+later than it was due, that student has 14 days from then.
+
+## When nobody can write
+
+| Message | Why |
+| --- | --- |
+| **Nobody can write here now** | The student's parents have no account with the school. The school office can help |
+| **Homework is blocked for this student** | You can answer. The family sees it once homework is open again |
+| **These questions are closed** | A teacher closed them, or their time is over |
+
+## Related
+
+- [Mark and Return Homework](/docs/educonnect-tutorial-mark-homework)
+- [Questions to Teachers](/docs/shared-parent-questions), what parents see

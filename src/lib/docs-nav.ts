@@ -45,6 +45,7 @@ export const sectionOrder = [
 	"For teachers",
 	"Advanced workflows",
 	"For parents",
+	"For students",
 	"Guides",
 ] as const;
 

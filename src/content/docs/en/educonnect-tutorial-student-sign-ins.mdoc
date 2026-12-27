@@ -1,0 +1,117 @@
+---
+title: "Tutorial: Student Sign-ins"
+description: Give a student a login code and PIN for the learning website when their parents have no account. Print the form and the slip, reset a lost one, or turn it off.
+product: educonnect
+section: Tutorials
+order: 249
+roles:
+  - admin
+  - staff
+lastUpdateDate: 2026-12-27
+sourcePaths:
+  - attendance-web-app/edu-frontend/lib/screens/homework/student_sign_ins_page.dart
+  - attendance-web-app/edu-frontend/lib/screens/homework/student_sign_in_form_dialog.dart
+  - attendance-web-app/edu-frontend/lib/screens/homework/student_sign_in_pdf.dart
+  - attendance-web-app/backend/config/studentLoginConsent.js
+screenshotIds:
+  - "student-sign-ins"
+  - "student-sign-ins-print"
+hidden: false
+---
+
+Students can sign in to the **learning website** with a **login code** and a **PIN**. There they see and
+hand in homework, read notes, join online classes and take quizzes. They never see fees, health records
+or messages between the school and parents.
+
+**Most parents set this up themselves**, in the parent app. See
+[Student Sign-in](/docs/shared-parent-student-sign-in). The school office does it only for a student whose
+parents have no account.
+
+**You need:** the **Turn homework on & set limits** permission, and a printer.
+
+{% callout type="warning" %}
+The login code and PIN are **only ever on the printed slip**. The app never shows them on the screen, and
+nobody can look them up later. Do not write them down, photograph the slip or send it in a message.
+{% /callout %}
+
+## Before you start
+
+An administrator turns on two things in
+[Homework Settings](/docs/educonnect-tutorial-homework-settings#student-sign-in): **Let students sign in
+themselves** and **Let the office make sign-ins**.
+
+## 1. Print the form
+
+1. Open **Homework → Student sign-ins** and choose a class.
+2. Tick the students, or select **Choose all without a sign-in**.
+3. Select **Print form**. There is one page for each student.
+4. Have a parent or guardian read and sign it.
+
+Keep the signed form at the school. Without it, there is no sign-in.
+
+## 2. Record the form and print the slip
+
+1. Tick the students whose forms came back, and select **Record signed form**.
+2. Type the **Form version**. It is at the bottom of the page.
+3. For each student, enter **Signed by**, **Relation to the student** and **Date signed**.
+4. Select **Make the sign-in**.
+5. Select **Print the slip**.
+6. **Look at the paper.** If it printed well, select **Yes, it printed**. The slip is then gone from the
+   app and can't be printed again.
+
+Print before you leave the page. A slip that is still waiting is lost when you leave.
+
+Do not choose "Save as PDF" when printing. That makes a file with the code and PIN in it.
+
+## 3. Give the slip to the student
+
+Give it to the student in person. It has the website's address, the login code and a temporary PIN.
+
+- The slip works for 14 days.
+- The student chooses their own PIN the first time they sign in. The one on the slip then stops working.
+- Two classmates with the same first name get slips that say, for example, "Amal P.".
+
+Students can read [Your Learning Website](/docs/shared-student-learning-website).
+
+## What the labels mean
+
+| Label | Meaning |
+| --- | --- |
+| **No sign-in** | Nothing has been made yet. If the student can't have one, the reason is beside it |
+| **Ask the parent** | A parent has an account, so only they can set this up or change it |
+| **On** | The student can sign in. It says when they last did |
+| **Slip too old** | The slip was not used within 14 days. Select **Reset** to print a new one |
+| **Waiting** | The wrong PIN was typed 5 times. The student can try again after 15 minutes |
+| **Locked** | The wrong PIN was typed 10 times. Select **Unlock**, or reset it |
+| **Off** | Turned off. If a parent did this, the office can't turn it on again |
+
+## Lost slip, forgotten PIN or locked
+
+Open the menu at the end of the student's row.
+
+| Choice | When to use it |
+| --- | --- |
+| **Reset** | The slip is lost, the PIN is forgotten, or someone else may have seen it. You print a new slip with a new code and PIN. The old ones stop working at once |
+| **Unlock** | The student knows the PIN but typed it wrongly too often |
+| **Turn off** | The student should not sign in any more. They are signed out everywhere. Homework and marks are kept |
+
+If you see **No answer came back** after a reset, select **Reset again**. The slip could not be shown.
+
+## When a parent loses or gets an account
+
+- **A parent gets an account:** from then on, only the parent can change the sign-in.
+- **A parent is unlinked from a child:** they may still know the code and PIN. Look at that student here,
+  then turn the sign-in off, or record a signed form to take it over.
+
+## Shared computers at school
+
+Ask students to select **Sign out** when they finish, and not to tick **Stay signed in for 30 days**. Use
+guest or private windows if you can.
+
+A student who forgets is signed out after 30 minutes without use. The page asks **Are you still there?**
+two minutes before.
+
+## Related
+
+- [Homework Settings](/docs/educonnect-tutorial-homework-settings)
+- [Quizzes](/docs/educonnect-tutorial-quizzes)
