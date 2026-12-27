@@ -1,12 +1,12 @@
 ---
 title: "Tutorial: Homework Settings"
-description: Turn on homework and online classes, set reminders and limits, choose how classes are held, and decide about recordings, attendance and the notes library.
+description: Turn on homework, online classes, student sign-in, quizzes and questions to the teacher. Set limits and hours, and decide about recordings and attendance.
 product: educonnect
 section: Tutorials
 order: 243
 roles:
   - admin
-lastUpdateDate: 2026-12-26
+lastUpdateDate: 2026-12-27
 sourcePaths:
   - attendance-web-app/edu-frontend/lib/screens/homework/homework_settings_page.dart
   - attendance-web-app/edu-frontend/lib/screens/online_classes/online_class_settings_card.dart
@@ -15,6 +15,7 @@ screenshotIds:
   - "homework-settings"
   - "homework-settings-online-classes"
   - "homework-settings-attendance"
+  - "homework-settings-students"
 hidden: false
 ---
 
@@ -104,6 +105,47 @@ Teachers then see **Attendance** on each class that has started. See
 **Turn on the notes library** lets teachers share notes with each other. **Manage topics** is for renaming,
 merging and retiring topics. See
 [Topics and the Notes Library](/docs/educonnect-tutorial-notes-library#for-administrators).
+
+## Student sign-in
+
+**Let students sign in themselves** lets a parent give their child a login code and a PIN for the learning
+website. It is off to begin with.
+
+| Setting | What it does |
+| --- | --- |
+| **Let students sign in themselves** | Parents see **Student sign-in** in their app |
+| **Let the office make sign-ins** | For students whose parents have no account. See [Student Sign-ins](/docs/educonnect-tutorial-student-sign-ins) |
+| **Youngest grade** | Younger students get no new sign-ins. Ones already made stay |
+
+If you turn it off, every student is signed out at once. Parents can still hand work in. When you turn it on
+again, the same codes and PINs work.
+
+If it says **Not available on this server yet**, contact us.
+
+## Quizzes
+
+**Turn on quizzes** shows **Quizzes** to teachers, parents and students. Students take them on the learning
+website, so turn on student sign-in too. See [Quizzes](/docs/educonnect-tutorial-quizzes).
+
+Ask teachers to begin with a practice quiz. Before the first graded quiz for a whole year group, tell us, so
+that we can check that everything is ready.
+
+## Questions to the teacher
+
+Students and parents can ask about a homework, a note or a quiz. Parents and all the teachers of the class
+read every message.
+
+{% callout type="warning" %}
+**Before you turn this on, make sure that two people can open Homework Settings.** A report about someone is
+not shown to that person. Also agree who answers. See
+[Reports and Oversight](/docs/educonnect-tutorial-question-reports#before-you-turn-questions-on).
+{% /callout %}
+
+1. Under **Who to call in an emergency**, write who families should call first. This is not for emergencies,
+   and the text is shown beside every message box.
+2. Under **When questions are answered**, set **From** and **To**. The hours are for school days.
+3. Select **Save**.
+4. Turn on **Let students and parents ask questions**.
 
 ## Turning online classes off
 

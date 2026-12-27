@@ -1,0 +1,85 @@
+---
+title: "Tutorial: Reports and Oversight of Questions"
+description: For the people who look after questions to the teacher. Handle a reported message, open a conversation for a good reason, and know what is recorded.
+product: educonnect
+section: Tutorials
+order: 253
+roles:
+  - admin
+lastUpdateDate: 2026-12-27
+sourcePaths:
+  - attendance-web-app/edu-frontend/lib/screens/questions/question_reports_page.dart
+  - attendance-web-app/edu-frontend/lib/screens/questions/question_oversight_page.dart
+  - attendance-web-app/edu-frontend/lib/screens/questions/question_settings_card.dart
+  - attendance-web-app/backend/services/lms/threads/oversight.js
+screenshotIds:
+  - "question-reports"
+  - "question-reports-open"
+hidden: false
+---
+
+Anyone in a conversation between a family and a teacher can report a message. This page is for the people
+who look into those reports.
+
+**You need:** the **Turn homework on & set limits** permission. It is the one that opens Homework Settings.
+
+{% callout type="warning" %}
+**Two people need this permission before you turn questions on.** A report about someone is never shown to
+that person. If only one person has it, a report about them reaches nobody.
+{% /callout %}
+
+## Before you turn questions on
+
+Agree these as a school:
+
+1. **Who answers**, and how soon. Teachers answer during the hours you set.
+2. **Who looks into reports.** Give at least two people the permission, in
+   [Access Control](/docs/educonnect-tutorial-users-and-access).
+3. **Who families call in an emergency.** You must write this text before questions can be turned on. It
+   is shown beside every message box.
+
+Then turn it on in
+[Homework Settings](/docs/educonnect-tutorial-homework-settings#questions-to-the-teacher).
+
+## Handle a report
+
+You get a notification straight away, also at night and at weekends, because a report can be about a
+child's safety.
+
+1. Open **Homework → Reports and oversight**. **To handle** lists the reports: who reported, about which
+   homework, and their note. The message itself is not shown.
+2. Select **Open the conversation**.
+3. Read what you need, and do what your school's rules say.
+4. Select **Handled**.
+
+Nobody in the conversation is told about the report or that you opened it.
+
+## Open another conversation
+
+Sometimes you need to read a conversation that nobody reported, for example when a parent phones.
+
+1. Select **Look up a student**, and choose the student or enter an admission number.
+2. Select the conversation.
+3. Write **Why you need to read it**, and select **Open**.
+
+## Opening is recorded
+
+**Each time you open someone else's conversation, it is written in the Audit Log** with your name, the time
+and your reason. Showing earlier messages is written there too. This also happens after a report.
+
+If it can't be recorded, the conversation does not open.
+
+You are only reading. When you leave the page, the conversation closes. You are asked again the next time.
+
+To see who has opened what, go to the **Administration → Audit Log** and look for
+**Questions to the teacher** and **Opened**.
+
+## If you turn questions off
+
+Families and teachers no longer see them, and nothing is deleted. You can still handle reports: select
+**Reports and oversight** in Homework Settings.
+
+## Related
+
+- [Answer Questions from Students and Parents](/docs/educonnect-tutorial-questions-to-teacher)
+- [Homework Settings](/docs/educonnect-tutorial-homework-settings)

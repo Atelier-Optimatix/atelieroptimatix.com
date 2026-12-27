@@ -1,0 +1,86 @@
+---
+title: "Tutorial: The Question Bank"
+description: Write quiz questions once and use them again. Covers the five types, adding many from a spreadsheet, and sharing with other teachers.
+product: educonnect
+section: Tutorials
+order: 251
+roles:
+  - teacher
+  - admin
+lastUpdateDate: 2026-12-27
+sourcePaths:
+  - attendance-web-app/edu-frontend/lib/screens/quizzes/question_bank_page.dart
+  - attendance-web-app/edu-frontend/lib/screens/quizzes/question_editor_page.dart
+  - attendance-web-app/edu-frontend/lib/screens/quizzes/question_import_page.dart
+  - attendance-web-app/backend/services/lms/quizzes/questionImport.js
+screenshotIds:
+  - "question-bank"
+  - "question-bank-new"
+  - "question-bank-import"
+hidden: false
+---
+
+Every quiz question you write is kept in the question bank, so that you can use it in another quiz.
+
+Open **Homework → Quizzes** and select **Question bank**.
+
+- **Mine** has the questions you wrote.
+- **Shared** has questions from other teachers. You can use them in a quiz, but not change them.
+
+## Write a question
+
+1. Select **New question** and choose the **Subject**. A topic is optional.
+2. Choose the **Type of question**.
+3. Write the **Question**. You can select **Add a picture**, a JPEG or PNG.
+4. Fill in the choices or the right answer, and the **Marks**.
+5. Add an **Explanation (optional)**. Students see it when the answers are shown.
+6. Select **Save question**.
+
+| Type | How it is marked |
+| --- | --- |
+| **One right answer** | By itself |
+| **Several right answers** | By itself: all or nothing, or turn on **Give part marks** |
+| **True or false** | By itself |
+| **Number** | By itself. **Allowed difference** says how far off an answer may be |
+| **Short text** | By itself if it matches one of your **Accepted answers**. Any other answer waits for you to check |
+
+For a short text, write each accepted answer on its own line. Capitals and spaces make no difference. Add
+the spellings you would accept, and you will have less to check.
+
+With part marks, each wrong choice takes away a right one, but never below zero.
+
+## Add many from a spreadsheet
+
+1. Select **Import**, then **Download template**. It has a second sheet with an example of every type.
+2. Write one question on each row, up to 300.
+3. Choose the **Subject**, then select **Choose a file**.
+4. Read what the page says. Nothing has been added yet.
+   - If a row is wrong, it says which one and why. Correct the file and choose it again. Nothing is added
+     until every row is right.
+   - **Worth a look** lists things such as a question you already have. These stop nothing.
+5. Select the button that says how many will be added, such as **Add 20 questions**.
+
+| Column | What to write |
+| --- | --- |
+| **Type** | one, several, true or false, number, or text |
+| **Right** | For **one**: the number of the right choice, such as 2. For **several**: 1,3. For **text**: the accepted answers with ; between them |
+| **Topic** | Only a topic that is already in the subject's list |
+
+Pictures can't be imported. Add them afterwards. Use a web browser for this, not the phone app.
+
+## Share, copy and delete
+
+Use the three dots beside a question:
+
+- **Share with other teachers**: only share what you wrote or may copy, and check that no child is named.
+  **Stop sharing** takes it back.
+- **Copy to a new question**: a picture is not copied, so add it again.
+- **Delete**: for good.
+
+Changing or deleting a question does not change a quiz that is already published. To correct one there,
+see [Put a wrong question right](/docs/educonnect-tutorial-quizzes#put-a-wrong-question-right).
+
+## Related
+
+- [Quizzes](/docs/educonnect-tutorial-quizzes)
+- [Topics and the Notes Library](/docs/educonnect-tutorial-notes-library)
