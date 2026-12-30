@@ -1,0 +1,483 @@
+---
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import checkout from "@/assets/pages/lumi-events/checkout.jpg";
+import home from "@/assets/pages/lumi-events/home.jpg";
+import phoneQr from "@/assets/pages/lumi-events/mobile-qr.jpg";
+import phoneSeats from "@/assets/pages/lumi-events/mobile-seats.jpg";
+import phoneTickets from "@/assets/pages/lumi-events/mobile-tickets.jpg";
+import contacts from "@/content/global/contacts.json";
+
+const SITE = "https://tickets.atelieroptimatix.com";
+const phones = [contacts.phone, "+65 8822 6235"];
+const tel = (n: string) => `tel:${n.replace(/[^+\d]/g, "")}`;
+const mailto = `mailto:${contacts.mail}?subject=${encodeURIComponent("Hosting an event on LUMI Events")}`;
+const whatsapp = `https://wa.me/${contacts.phone.replace(/\D/g, "")}?text=${encodeURIComponent("Hello, I would like to host an event on LUMI Events.")}`;
+
+const phoneShots = [
+	{ img: phoneTickets, title: "Choose", body: "Clear prices and what is left, before any details are asked for.", alt: "Ticket picker on a phone, showing two general admission tickets and the total" },
+	{ img: phoneSeats, title: "Pick a seat", body: "A seat map for halls and theatres, with each section priced.", alt: "Seat map on a phone with stalls and balcony seats" },
+	{ img: phoneQr, title: "Walk in", body: "A QR ticket on the phone, scanned once at the door.", alt: "Ticket with a QR code on a phone" },
+];
+
+const features = [
+	["Ticket tiers", "Set a price, capacity and sale window for each, so early-bird pricing is simple."],
+	["Card or bank transfer", "Buyers pay by card, or upload a transfer slip for you to check."],
+	["Promo codes and group deals", "Discounts with usage limits, and offers for buying together."],
+	["Guest lists and approvals", "Take RSVPs, approve requests, or ask for an invitation code."],
+	["Waiting lists", "When you sell out, offer freed places to the people waiting."],
+	["Door check-in", "Scan tickets with a phone app that flags any already used."],
+];
+
+const night = [
+	["Table games", "Trivia, bingo and raffles from a QR code on each table."],
+	["Guest votes", "Let the room decide, with the result on the venue screen."],
+	["Song requests", "Guests send in what they want to hear."],
+	["Photo wall", "Guests' pictures appear on a screen at the venue."],
+];
+---
+
+<div class="lumi">
+	<section class="hero">
+		<div class="wrap hero-grid">
+			<div>
+				<p class="live"><span></span> Live now</p>
+				<h1>Sell the tickets.<br /><em>Fill the room.</em></h1>
+				<p class="lead">LUMI Events handles invitations, ticket sales and the door for concerts, culture and celebrations, in English, Sinhala and Tamil.</p>
+				<div class="actions">
+					<a class="btn btn-gold" href={SITE}>Browse events <Icon name="iconamoon:arrow-top-right-1-thin" size={24} /></a>
+					<a class="btn btn-line" href="#host">Host your event</a>
+				</div>
+				<p class="url"><a href={SITE}>tickets.atelieroptimatix.com</a></p>
+			</div>
+			<div class="stage">
+				<figure class="browser">
+					<div class="bar"><i></i><i></i><i></i><span>tickets.atelieroptimatix.com</span></div>
+					<Image src={home} alt="LUMI Events home page with event search and upcoming events" widths={[640, 960, 1440]} sizes="(min-width: 1024px) 700px, 100vw" loading="eager" />
+				</figure>
+				<figure class="phone phone-float">
+					<Image src={phoneQr} alt="" width={420} loading="eager" />
+				</figure>
+			</div>
+		</div>
+	</section>
+
+	<section class="light">
+		<div class="wrap" data-reveal>
+			<p class="kicker">For your guests</p>
+			<h2>Three taps from invitation to seat.</h2>
+			<p class="sub">No account needed. Tickets arrive by email and SMS, and are easy to share on WhatsApp.</p>
+			<div class="phones">
+				{phoneShots.map((s) => (
+					<div>
+						<figure class="phone"><Image src={s.img} alt={s.alt} width={520} /></figure>
+						<h3>{s.title}</h3>
+						<p>{s.body}</p>
+					</div>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<section class="soft">
+		<div class="wrap" data-reveal>
+			<p class="kicker">For organisers</p>
+			<h2>Everything between announcing and opening the doors.</h2>
+			<figure class="browser wide">
+				<div class="bar"><i></i><i></i><i></i><span>tickets.atelieroptimatix.com</span></div>
+				<Image src={checkout} alt="Checkout with ticket tiers, add-ons, order total and a choice of card or bank transfer" widths={[640, 1100, 1800]} sizes="(min-width: 1024px) 960px, 100vw" />
+			</figure>
+			<ul class="cards">
+				{features.map(([t, b]) => (
+					<li>
+						<h3>{t}</h3>
+						<p>{b}</p>
+					</li>
+				))}
+			</ul>
+			<p class="note">Screens show sample events.</p>
+		</div>
+	</section>
+
+	<section class="dark">
+		<div class="wrap" data-reveal>
+			<p class="kicker">On the night</p>
+			<h2>Keep the room involved.</h2>
+			<ul class="cards cards-dark">
+				{night.map(([t, b]) => (
+					<li>
+						<h3>{t}</h3>
+						<p>{b}</p>
+					</li>
+				))}
+			</ul>
+		</div>
+	</section>
+
+	<section class="host" id="host">
+		<div class="wrap" data-reveal>
+			<p class="kicker">Host with us</p>
+			<h2>Have an event coming up?</h2>
+			<p class="sub">Tell us the date, the venue and how many guests you expect. We will help you get it on sale.</p>
+			<div class="contacts">
+				{phones.map((n) => (
+					<a href={tel(n)}>
+						<small>Call {n.startsWith("+94") ? "Sri Lanka" : "Singapore"}</small>
+						<strong>{n}</strong>
+					</a>
+				))}
+				<a href={mailto}>
+					<small>Email</small>
+					<strong>{contacts.mail}</strong>
+				</a>
+			</div>
+			<div class="actions center">
+				<a class="btn btn-gold" href={whatsapp}>Message us on WhatsApp</a>
+				<a class="btn btn-line" href={SITE}>See what is on</a>
+			</div>
+		</div>
+	</section>
+</div>
+
+<style>
+	.lumi {
+		--primary: #3f22b8;
+		--gold: #ffc23c;
+		--ink: #171131;
+		color: var(--ink);
+		/* sits above the page's background lines */
+		position: relative;
+		z-index: 1;
+	}
+	/* The menu bars are black: give them a white tile, like the logo, so they show on the dark hero. */
+	:global(header:has(~ .lumi) .menu-icon) {
+		background: #fff;
+		border-radius: 12px;
+		box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+	}
+	section {
+		padding: clamp(64px, 9vw, 120px) 20px;
+	}
+	.wrap {
+		max-width: 1200px;
+		margin: 0 auto;
+		text-align: center;
+	}
+	h1,
+	h2,
+	h3 {
+		font-weight: 800;
+		line-height: 1.1;
+	}
+	h1 {
+		font-size: clamp(2.8rem, 6vw, 5rem);
+		letter-spacing: -0.02em;
+	}
+	h1 em {
+		font-style: normal;
+		color: var(--gold);
+	}
+	h2 {
+		font-size: clamp(2rem, 4vw, 3.2rem);
+		max-width: 22ch;
+		margin: 0 auto;
+	}
+	h3 {
+		font-size: 1.25rem;
+	}
+	.lead,
+	.sub {
+		font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+		line-height: 1.55;
+		max-width: 46ch;
+		margin-top: 20px;
+		opacity: 0.85;
+	}
+	.sub {
+		margin-inline: auto;
+	}
+	.kicker {
+		text-transform: uppercase;
+		letter-spacing: 0.22em;
+		font-size: 0.8rem;
+		font-weight: 700;
+		margin-bottom: 14px;
+		color: var(--primary);
+	}
+
+	.hero {
+		background:
+			radial-gradient(900px 600px at 90% 0%, rgba(138, 77, 255, 0.55), transparent 70%),
+			radial-gradient(700px 500px at 0% 100%, rgba(255, 194, 60, 0.18), transparent 70%),
+			var(--ink);
+		color: #fff;
+		/* clears the floating navigation */
+		margin-top: -1px;
+		padding-top: 150px;
+		overflow: hidden;
+	}
+	.hero-grid {
+		display: grid;
+		gap: 56px;
+		align-items: center;
+		text-align: left;
+	}
+	@media (min-width: 1024px) {
+		.hero-grid {
+			grid-template-columns: 5fr 7fr;
+		}
+	}
+	.live {
+		display: inline-flex;
+		align-items: center;
+		gap: 10px;
+		font-weight: 700;
+		border: 1px solid rgba(255, 255, 255, 0.25);
+		border-radius: 99px;
+		padding: 6px 16px;
+		margin-bottom: 24px;
+	}
+	.live span {
+		width: 9px;
+		height: 9px;
+		border-radius: 50%;
+		background: #4ade80;
+		box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.25);
+	}
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 14px;
+		margin-top: 34px;
+	}
+	.center {
+		justify-content: center;
+	}
+	.btn {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		min-height: 54px;
+		padding: 0 26px;
+		border-radius: 12px;
+		font-weight: 700;
+		font-size: 1.05rem;
+		transition: transform 0.2s;
+	}
+	.btn:hover {
+		transform: translateY(-2px);
+	}
+	.btn-gold {
+		background: var(--gold);
+		color: var(--ink);
+	}
+	.btn-line {
+		border: 1.5px solid rgba(255, 255, 255, 0.45);
+		color: #fff;
+	}
+	.url {
+		margin-top: 18px;
+		font-size: 0.95rem;
+		opacity: 0.7;
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
+
+	figure {
+		margin: 0;
+	}
+	figure :global(img) {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+	.browser {
+		border-radius: 16px;
+		overflow: hidden;
+		background: #fff;
+		box-shadow: 0 30px 70px rgba(10, 4, 40, 0.35);
+		border: 1px solid rgba(23, 17, 49, 0.08);
+	}
+	.bar {
+		display: flex;
+		align-items: center;
+		gap: 7px;
+		padding: 10px 14px;
+		background: #f1effa;
+		color: #5b5675;
+		font-size: 0.75rem;
+	}
+	.bar i {
+		width: 10px;
+		height: 10px;
+		border-radius: 50%;
+		background: #cbc6de;
+	}
+	.bar span {
+		margin-left: 12px;
+		background: #fff;
+		border-radius: 6px;
+		padding: 2px 14px;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	.wide {
+		max-width: 960px;
+		margin: 48px auto 0;
+	}
+	.phone {
+		width: min(280px, 100%);
+		margin: 0 auto;
+		border: 9px solid #0d0920;
+		border-radius: 40px;
+		overflow: hidden;
+		background: #0d0920;
+		box-shadow: 0 28px 60px rgba(10, 4, 40, 0.3);
+	}
+	.stage {
+		position: relative;
+		padding-bottom: 60px;
+	}
+	.phone-float {
+		position: absolute;
+		width: 27%;
+		min-width: 110px;
+		right: -6px;
+		bottom: 0;
+		border-width: 6px;
+		border-radius: 26px;
+	}
+
+	.light {
+		background: #fff;
+	}
+	.soft {
+		background: #f4f2fd;
+	}
+	.phones {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+		gap: 48px 32px;
+		margin-top: 56px;
+	}
+	.phones h3 {
+		margin-top: 28px;
+	}
+	.phones p,
+	.cards p {
+		margin: 8px auto 0;
+		max-width: 32ch;
+		line-height: 1.55;
+		opacity: 0.75;
+	}
+	.cards {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+		gap: 18px;
+		margin-top: 48px;
+		text-align: left;
+		list-style: none;
+		padding: 0;
+	}
+	.cards li {
+		background: #fff;
+		border-radius: 18px;
+		padding: 26px;
+		border-top: 4px solid var(--primary);
+		box-shadow: 0 8px 26px rgba(63, 34, 184, 0.08);
+	}
+	.cards p {
+		margin-inline: 0;
+	}
+	.note {
+		margin-top: 28px;
+		font-size: 0.85rem;
+		opacity: 0.55;
+	}
+	.dark {
+		background: var(--ink);
+		color: #fff;
+	}
+	.dark .kicker,
+	.host .kicker {
+		color: var(--gold);
+	}
+	.cards-dark {
+		grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+	}
+	.cards-dark li {
+		background: rgba(255, 255, 255, 0.06);
+		border-top-color: var(--gold);
+		box-shadow: none;
+	}
+	.host {
+		background: linear-gradient(135deg, var(--primary), #6d3bef);
+		color: #fff;
+		scroll-margin-top: 20px;
+	}
+	.contacts {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+		gap: 16px;
+		margin-top: 44px;
+	}
+	.contacts a {
+		display: block;
+		background: #fff;
+		color: var(--ink);
+		border-radius: 18px;
+		padding: 24px 16px;
+		transition: transform 0.2s;
+	}
+	.contacts a:hover {
+		transform: translateY(-3px);
+	}
+	.contacts small {
+		display: block;
+		text-transform: uppercase;
+		letter-spacing: 0.15em;
+		font-size: 0.72rem;
+		color: var(--primary);
+		font-weight: 700;
+		margin-bottom: 8px;
+	}
+	.contacts strong {
+		font-size: clamp(1rem, 1.6vw, 1.3rem);
+		overflow-wrap: anywhere;
+	}
+	a:focus-visible {
+		outline: 3px solid var(--gold);
+		outline-offset: 3px;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		[data-reveal].waiting {
+			opacity: 0;
+			transform: translateY(32px);
+		}
+		[data-reveal] {
+			transition:
+				opacity 0.6s ease,
+				transform 0.6s ease;
+		}
+	}
+</style>
+
+<script>
+	// Sections fade in as they are reached. Without this script everything is simply visible.
+	document.addEventListener("astro:page-load", () => {
+		const io = new IntersectionObserver((entries) => {
+			for (const e of entries) {
+				if (!e.isIntersecting) continue;
+				e.target.classList.remove("waiting");
+				io.unobserve(e.target);
+			}
+		});
+		for (const el of document.querySelectorAll(".lumi [data-reveal]")) {
+			if (el.getBoundingClientRect().top < window.innerHeight) continue;
+			el.classList.add("waiting");
+			io.observe(el);
+		}
+	});
+</script>
