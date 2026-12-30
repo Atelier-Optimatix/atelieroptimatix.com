@@ -1,0 +1,805 @@
+---
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
+import analytics from "@/assets/pages/educonnect/analytics.png";
+import cover from "@/assets/pages/educonnect/cover.png";
+import fees from "@/assets/pages/educonnect/fees.png";
+import gate from "@/assets/pages/educonnect/gate.png";
+import liveMonitor from "@/assets/pages/educonnect/live-monitor.png";
+import marking from "@/assets/pages/educonnect/marking.png";
+import phoneHandIn from "@/assets/pages/educonnect/phone-handin.png";
+import phonePay from "@/assets/pages/educonnect/phone-pay.png";
+import phoneReturned from "@/assets/pages/educonnect/phone-returned.png";
+import timetable from "@/assets/pages/educonnect/timetable.png";
+import contacts from "@/content/global/contacts.json";
+import { translatePath } from "@/lib/localization-helpers";
+import { defaultLocale } from "site";
+
+const locale = Astro.currentLocale ?? defaultLocale;
+const contactHref = translatePath(locale, "/contact");
+const whatsapp = `https://wa.me/${contacts.phone.replace(/\D/g, "")}?text=${encodeURIComponent("Hello, I would like to see EduConnect for our school.")}`;
+
+// The page follows one school day. Screens are the real product with a demo school's data.
+const day = [
+	{
+		time: "7:30",
+		title: "Students tap in. Parents know.",
+		body: "An ID card at the gate marks the register and sends the attendance SMS home. The office sees who is present, late or missing as it happens.",
+		img: gate,
+		alt: "Today's attendance list with 889 students present, 48 absent, and the time each card was tapped",
+		tone: "sky",
+	},
+	{
+		time: "7:45",
+		title: "Three teachers out. Every lesson covered.",
+		body: "EduConnect finds who is free and teaches the subject, then drafts the cover plan. Save it, and it appears on each teacher's timetable.",
+		img: cover,
+		alt: "Substitution screen suggesting free teachers for each period an absent teacher would have taught",
+		tone: "coral",
+	},
+	{
+		time: "10:40",
+		title: "Homework marked without the pile of books.",
+		body: "Set work, mark photos of it on screen and send it back with a comment. Quizzes mark most of themselves, and online classes start from the same menu.",
+		img: marking,
+		alt: "A photo of a student's handwritten fractions homework beside the teacher's mark and comment",
+		tone: "sun",
+	},
+	{
+		time: "3:00",
+		title: "Fees in. Cash counted. Day closed.",
+		body: "Take cash, cheque, bank transfer or card, issue the receipt, and check the drawer against the ledger before anyone goes home.",
+		img: fees,
+		alt: "Accounting overview with fees collected, payment methods and collections by class",
+		tone: "mint",
+	},
+];
+
+const phones = [
+	{ img: phoneHandIn, caption: "Hand in homework from a photo", alt: "Parent app screen for handing in homework, with one photo uploaded" },
+	{ img: phoneReturned, caption: "Read the mark and the comment", alt: "Parent app screen showing homework returned with 17 out of 20 and a teacher's comment" },
+	{ img: phonePay, caption: "Pay the term fee online", alt: "Parent app payments screen with a tuition fee and a Pay Online button" },
+];
+
+// Some guides are published later than this page, so a cell only links to a guide that exists.
+const guides = await getCollection("docs", ({ data }) => !data.hidden);
+const published = new Set(guides.map((g) => g.slug.split("/").pop()));
+
+// Every feature, laid out like a class timetable. Each cell opens its guide.
+const columns = [
+	{
+		name: "Office",
+		tone: "mint",
+		items: [
+			["Online admissions", "educonnect-flow-admissions-pipeline"],
+			["Student records", "educonnect-student-search-and-profile"],
+			["ID cards", "educonnect-tutorial-id-cards"],
+			["Fees and discounts", "educonnect-tutorial-fee-setup"],
+			["Receipts and day close", "educonnect-tutorial-day-close"],
+			["Library", "educonnect-library-overview"],
+		],
+	},
+	{
+		name: "Teachers",
+		tone: "sun",
+		items: [
+			["Class register", "educonnect-teacher-taking-attendance"],
+			["Lesson plans", "educonnect-tutorial-lesson-plans"],
+			["Homework and rubrics", "educonnect-tutorial-mark-homework"],
+			["Quizzes", "educonnect-tutorial-quizzes"],
+			["Zoom and Meet classes", "educonnect-tutorial-online-classes"],
+			["Progress reports", "educonnect-teacher-progress-reports"],
+		],
+	},
+	{
+		name: "Families",
+		tone: "sky",
+		items: [
+			["SMS messages", "educonnect-tutorial-send-messages"],
+			["Notice board", "educonnect-notice-board"],
+			["Online fee payment", "shared-parent-payments"],
+			["Report cards", "shared-parent-progress-reports"],
+			["Questions to teachers", "shared-parent-questions"],
+			["Student learning site", "shared-student-learning-website"],
+		],
+	},
+	{
+		name: "Leadership",
+		tone: "coral",
+		items: [
+			["Automatic timetables", "educonnect-tutorial-generate-timetable"],
+			["Cover planning", "educonnect-flow-substitution-planning"],
+			["Staff attendance", "shared-staff-teacher-attendance"],
+			["Exams and rankings", "shared-staff-exam-results"],
+			["Risk analytics", "shared-staff-analytics"],
+			["Multi-branch reports", "shared-head-office-group-reporting"],
+		],
+	},
+];
+---
+
+<div class="ec">
+	<section class="hero">
+		<div class="wrap">
+			<div class="hero-copy">
+				<div>
+					<p class="name">
+						<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+							<path d="M2 9l10-5 10 5-10 5L2 9z" fill="currentColor"></path>
+							<path
+								d="M6 11.5V15c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.5M22 9v5"
+								stroke="currentColor"
+								stroke-width="1.6"
+								stroke-linecap="round"></path>
+						</svg>
+						EduConnect
+					</p>
+					<h1>The whole school day, in one place.</h1>
+				</div>
+				<div>
+					<p class="lead">
+						EduConnect runs attendance, timetables, homework, exams, fees and
+						messages to parents, so your staff can stop chasing paper.
+					</p>
+					<div class="actions">
+						<a class="btn btn-solid" href={contactHref}>Book a free demo</a>
+						<a class="btn btn-line" href="#features">See every feature</a>
+					</div>
+				</div>
+			</div>
+			<div class="stage">
+				<div class="screen">
+					<Image
+						src={liveMonitor}
+						alt="EduConnect live monitor showing attendance for each class as students arrive"
+						widths={[640, 960, 1280]}
+						sizes="(min-width: 1280px) 1080px, 92vw"
+						loading="eager"
+					/>
+				</div>
+				<div class="phone phone-float">
+					<Image src={phoneReturned} alt="" width={480} loading="eager" />
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="day">
+		<div class="wrap">
+			<h2>From the first bell to the last receipt</h2>
+			<ol>
+				{
+					day.map((d) => (
+						<li data-reveal>
+							<div class="moment">
+								<p class="time">{d.time}</p>
+								<h3>{d.title}</h3>
+								<p class="body">{d.body}</p>
+							</div>
+							<div class:list={["plate", d.tone]}>
+								<Image
+									src={d.img}
+									alt={d.alt}
+									widths={[480, 760, 1026]}
+									sizes="(min-width: 1024px) 720px, 92vw"
+								/>
+							</div>
+						</li>
+					))
+				}
+			</ol>
+		</div>
+	</section>
+
+	<section class="home">
+		<div class="wrap" data-reveal>
+			<div class="home-copy">
+				<p class="time">6:00</p>
+				<h2>And parents never have to ask.</h2>
+				<p class="body">
+					Attendance, homework, report cards, notices and fees reach families on
+					the phone they already have.
+				</p>
+			</div>
+			<ul class="phones">
+				{
+					phones.map((p) => (
+						<li>
+							<div class="phone">
+								<Image src={p.img} alt={p.alt} width={480} />
+							</div>
+							<p>{p.caption}</p>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</section>
+
+	<section class="lead-pair">
+		<div class="wrap pair" data-reveal>
+			<article>
+				<h2>A clash-free timetable, generated for you</h2>
+				<p class="body">
+					Set the periods, subjects and teacher limits. Preview the result, then
+					adjust it by hand.
+				</p>
+				<div class="crop">
+					<Image
+						src={timetable}
+						alt="Timetable grid for every class, coloured by subject, showing no conflicts"
+						widths={[480, 760, 1026]}
+						sizes="(min-width: 1024px) 760px, 130vw"
+					/>
+				</div>
+			</article>
+			<article>
+				<h2>See who needs help before the exams do</h2>
+				<p class="body">
+					Results, attendance, punctuality and fees in one health score, with
+					at-risk students picked out.
+				</p>
+				<div class="crop">
+					<Image
+						src={analytics}
+						alt="Analytics overview with a school health score of 76, class pass rates and student risk tiers"
+						widths={[480, 760, 1200]}
+						sizes="(min-width: 1024px) 760px, 130vw"
+					/>
+				</div>
+			</article>
+		</div>
+	</section>
+
+	<section class="features" id="features">
+		<div class="wrap" data-reveal>
+			<div class="features-head">
+				<h2>Everything on the timetable</h2>
+				<p class="body">
+					Switch on what you need now and add the rest later. Pick a feature to
+					read its guide.
+				</p>
+			</div>
+			<div class="grid">
+				{
+					columns.map((c) => (
+						<div class:list={["col", c.tone]}>
+							<h3>{c.name}</h3>
+							<ul>
+								{c.items.map(([label, slug]) => (
+									<li>
+										{published.has(slug) ? <a href={`/docs/${slug}/`}>{label}</a> : <span>{label}</span>}
+									</li>
+								))}
+							</ul>
+						</div>
+					))
+				}
+			</div>
+			<dl class="facts">
+				<div>
+					<dt>Works on what you have</dt>
+					<dd>Any browser, plus Android, iPhone and Windows apps.</dd>
+				</div>
+				<div>
+					<dt>Moves in from Excel</dt>
+					<dd>Import students, exam results and library books from spreadsheets.</dd>
+				</div>
+				<div>
+					<dt>Shows people only their part</dt>
+					<dd>
+						You decide what each account can open. <a
+							href={translatePath(locale, "/educonnect-privacy-policy")}
+							>Privacy policy</a
+						>
+					</dd>
+				</div>
+			</dl>
+			<p class="note">Screens on this page show a demo school, not real students.</p>
+		</div>
+	</section>
+
+	<section class="cta">
+		<div class="wrap" data-reveal>
+			<h2>See it with your school in mind.</h2>
+			<div>
+				<p class="lead">
+					Tell us how your day runs. We will show you EduConnect doing it, free and
+					with no commitment.
+				</p>
+				<div class="actions">
+					<a class="btn btn-sun" href={contactHref}>Book a free demo</a>
+					<a class="btn btn-ghost" href={whatsapp}>Message us on WhatsApp</a>
+				</div>
+				<p class="direct">
+					<a href={`tel:${contacts.phone.replace(/[^+\d]/g, "")}`}>{contacts.phone}</a>
+					<a href={`mailto:${contacts.mail}`}>{contacts.mail}</a>
+					<a href={translatePath(locale, "/educonnect-description")}>Read the case study</a>
+				</p>
+			</div>
+		</div>
+	</section>
+</div>
+
+<style>
+	.ec {
+		--ink: #0b2b3f;
+		--blue: #1f6f9b;
+		--sky: #cfe6f8;
+		--sun: #f8dc83;
+		--mint: #c5e8d2;
+		--coral: #f8cdc3;
+		--muted: #446072;
+		position: relative;
+		/* sits above the page's background lines */
+		z-index: 1;
+		color: var(--ink);
+		background: #fff;
+	}
+	/* The menu bars are black: a white tile, like the logo's, keeps them visible on dark sections. */
+	:global(header:has(~ .ec) .menu-icon) {
+		background: #fff;
+		border-radius: 12px;
+		box-shadow: 0 8px 22px rgba(11, 43, 63, 0.18);
+	}
+	.wrap {
+		max-width: 1240px;
+		margin: 0 auto;
+	}
+	section {
+		padding: clamp(72px, 9vw, 128px) clamp(20px, 4vw, 48px);
+	}
+	h1,
+	h2,
+	h3 {
+		font-weight: 700;
+		letter-spacing: -0.025em;
+		line-height: 1.06;
+		text-wrap: balance;
+	}
+	h1 {
+		font-size: clamp(2.8rem, 6.6vw, 5.6rem);
+	}
+	h2 {
+		font-size: clamp(2rem, 4.2vw, 3.4rem);
+	}
+	h3 {
+		font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+		line-height: 1.14;
+	}
+	.lead {
+		font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+		line-height: 1.5;
+		max-width: 44ch;
+	}
+	.body {
+		font-size: 1.1rem;
+		line-height: 1.55;
+		color: var(--muted);
+		max-width: 46ch;
+		margin-top: 14px;
+	}
+	.sky {
+		--tone: var(--sky);
+	}
+	.sun {
+		--tone: var(--sun);
+	}
+	.mint {
+		--tone: var(--mint);
+	}
+	.coral {
+		--tone: var(--coral);
+	}
+
+	/* buttons */
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+		margin-top: 28px;
+	}
+	.btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 54px;
+		padding: 0 26px;
+		border-radius: 12px;
+		border: 2px solid transparent;
+		font-size: 1.05rem;
+		font-weight: 600;
+		transition:
+			background-color 0.2s,
+			color 0.2s;
+	}
+	.btn-solid {
+		background: var(--ink);
+		color: #fff;
+	}
+	.btn-solid:hover {
+		background: var(--blue);
+	}
+	.btn-line {
+		border-color: var(--ink);
+	}
+	.btn-line:hover {
+		background: var(--ink);
+		color: #fff;
+	}
+	.btn-sun {
+		background: var(--sun);
+		color: var(--ink);
+	}
+	.btn-sun:hover {
+		background: #fff;
+	}
+	.btn-ghost {
+		border-color: rgba(255, 255, 255, 0.5);
+		color: #fff;
+	}
+	.btn-ghost:hover {
+		background: #fff;
+		color: var(--ink);
+	}
+	a:focus-visible {
+		outline: 3px solid var(--blue);
+		outline-offset: 3px;
+	}
+
+	/* product frames */
+	.ec :global(img) {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+	.screen {
+		border-radius: 16px;
+		overflow: hidden;
+		box-shadow: 0 30px 70px -20px rgba(11, 43, 63, 0.45);
+	}
+	.phone {
+		border: 8px solid var(--ink);
+		border-radius: 34px;
+		overflow: hidden;
+		background: var(--ink);
+	}
+
+	/* hero */
+	.hero {
+		background: linear-gradient(var(--sky) 0 78%, #fff 78%);
+		/* clears the fixed header */
+		padding-top: clamp(130px, 20vw, 176px);
+		padding-bottom: 0;
+	}
+	.hero-copy {
+		display: grid;
+		gap: 28px 56px;
+	}
+	.name {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		margin-bottom: 18px;
+		font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+		font-weight: 700;
+		letter-spacing: -0.02em;
+		color: var(--blue);
+	}
+	.name svg {
+		width: 1.5em;
+		height: 1.5em;
+	}
+	.stage {
+		position: relative;
+		margin-top: clamp(40px, 5vw, 68px);
+		padding-right: clamp(0px, 9vw, 120px);
+	}
+	.phone-float {
+		position: absolute;
+		right: 0;
+		bottom: -36px;
+		width: clamp(120px, 21vw, 260px);
+		box-shadow: 0 24px 50px -12px rgba(11, 43, 63, 0.5);
+	}
+	@media (min-width: 1024px) {
+		.hero-copy {
+			grid-template-columns: 7fr 5fr;
+			align-items: end;
+		}
+	}
+	@media (max-width: 639px) {
+		.stage {
+			padding-right: 0;
+			padding-bottom: 40px;
+		}
+		/* zoom into the class tiles, which are unreadable at full width */
+		.stage .screen :global(img) {
+			width: 190%;
+			max-width: none;
+			margin-left: -40%;
+		}
+		.phone-float {
+			border-width: 5px;
+			border-radius: 22px;
+			bottom: -10px;
+			right: 6px;
+		}
+	}
+
+	/* the day */
+	.day {
+		padding-top: clamp(110px, 12vw, 170px);
+	}
+	.day ol {
+		list-style: none;
+		padding: 0;
+		margin: clamp(48px, 6vw, 88px) 0 0;
+		display: grid;
+		gap: clamp(64px, 8vw, 112px);
+	}
+	.day li {
+		display: grid;
+		gap: 28px;
+	}
+	.time {
+		font-size: clamp(3.4rem, 6.4vw, 5.4rem);
+		font-weight: 300;
+		letter-spacing: -0.05em;
+		line-height: 1;
+		color: var(--blue);
+		font-variant-numeric: tabular-nums;
+		margin-bottom: 20px;
+	}
+	.plate {
+		background: var(--tone);
+		border-radius: 24px;
+		padding: clamp(18px, 3vw, 40px) 0 0 clamp(18px, 3vw, 40px);
+		overflow: hidden;
+	}
+	.plate :global(img) {
+		border-radius: 12px 0 0 0;
+	}
+	@media (min-width: 1024px) {
+		.day li {
+			grid-template-columns: 4fr 7fr;
+			gap: 64px;
+			align-items: center;
+		}
+	}
+	@media (max-width: 639px) {
+		.plate :global(img) {
+			width: 165%;
+			max-width: none;
+		}
+	}
+
+	/* home time */
+	.home {
+		background: var(--ink);
+		color: #fff;
+	}
+	.home .time {
+		color: var(--sun);
+	}
+	.home .body {
+		color: #bcd3e2;
+	}
+	.home .wrap {
+		display: grid;
+		gap: 48px 64px;
+		align-items: center;
+	}
+	.phones {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: clamp(16px, 2vw, 28px);
+	}
+	.phones .phone {
+		border-color: #2b536c;
+	}
+	.phones p {
+		margin-top: 16px;
+		line-height: 1.4;
+		color: #dbe9f2;
+	}
+	@media (min-width: 1024px) {
+		.home .wrap {
+			grid-template-columns: 4fr 8fr;
+		}
+	}
+	@media (max-width: 639px) {
+		.phones {
+			grid-auto-flow: column;
+			grid-template-columns: none;
+			grid-auto-columns: 66%;
+			overflow-x: auto;
+			scroll-snap-type: x mandatory;
+			margin-inline: -20px;
+			padding-inline: 20px;
+			scroll-padding-inline: 20px;
+		}
+		.phones li {
+			scroll-snap-align: start;
+		}
+	}
+
+	/* timetable + analytics */
+	.pair {
+		display: grid;
+		gap: 64px 40px;
+	}
+	.pair h2 {
+		font-size: clamp(1.7rem, 2.9vw, 2.5rem);
+		max-width: 18ch;
+	}
+	.crop {
+		margin-top: 32px;
+		height: clamp(260px, 30vw, 400px);
+		overflow: hidden;
+		border-radius: 20px;
+		border: 1px solid #d5e2eb;
+	}
+	.crop :global(img) {
+		width: 135%;
+		max-width: none;
+	}
+	@media (min-width: 1024px) {
+		.pair {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+
+	/* every feature */
+	.features {
+		background: #eef5fa;
+		scroll-margin-top: 48px;
+	}
+	.features-head {
+		display: grid;
+		gap: 8px 56px;
+	}
+	.features-head .body {
+		margin-top: 0;
+	}
+	.grid {
+		display: grid;
+		gap: 36px 12px;
+		margin-top: clamp(36px, 4vw, 56px);
+	}
+	.col h3 {
+		font-size: 1.25rem;
+		letter-spacing: -0.01em;
+		margin-bottom: 14px;
+	}
+	.col ul {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: grid;
+		gap: 8px;
+	}
+	.col li > :is(a, span) {
+		display: flex;
+		align-items: end;
+		height: 100%;
+		min-height: 76px;
+		padding: 12px 14px;
+		border-radius: 10px;
+		background: var(--tone);
+		font-size: 1.05rem;
+		font-weight: 600;
+		line-height: 1.2;
+		transition:
+			background-color 0.2s,
+			color 0.2s;
+	}
+	.col a:hover {
+		background: var(--ink);
+		color: #fff;
+	}
+	.facts {
+		display: grid;
+		gap: 28px 40px;
+		margin-top: clamp(48px, 6vw, 80px);
+	}
+	.facts dt {
+		font-size: 1.2rem;
+		font-weight: 700;
+	}
+	.facts dd {
+		margin: 6px 0 0;
+		line-height: 1.5;
+		color: var(--muted);
+		max-width: 38ch;
+	}
+	.note {
+		margin-top: 40px;
+		font-size: 0.95rem;
+		color: var(--muted);
+	}
+	.facts a,
+	.direct a {
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
+	@media (max-width: 1023px) {
+		.col ul {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+	@media (min-width: 1024px) {
+		.features-head {
+			grid-template-columns: 7fr 5fr;
+			align-items: end;
+		}
+		.grid {
+			grid-template-columns: repeat(4, 1fr);
+		}
+		.facts {
+			grid-template-columns: repeat(3, 1fr);
+		}
+	}
+
+	/* call to action */
+	.cta {
+		background: var(--blue);
+		color: #fff;
+	}
+	.cta h2 {
+		font-size: clamp(2.4rem, 5.6vw, 4.6rem);
+		max-width: 14ch;
+	}
+	.cta .wrap {
+		display: grid;
+		gap: 24px 56px;
+	}
+	@media (min-width: 1024px) {
+		.cta .wrap {
+			grid-template-columns: 7fr 5fr;
+			align-items: end;
+		}
+	}
+	.cta a:focus-visible {
+		outline-color: var(--sun);
+	}
+	.direct {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px 32px;
+		margin-top: 36px;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		[data-reveal] {
+			transition:
+				opacity 0.6s ease-out,
+				transform 0.6s ease-out;
+		}
+		[data-reveal].waiting {
+			opacity: 0;
+			transform: translateY(28px);
+		}
+	}
+</style>
+
+<script>
+	// Sections rise in as they are reached. Without this script everything is simply visible.
+	document.addEventListener("astro:page-load", () => {
+		const io = new IntersectionObserver((entries) => {
+			for (const e of entries) {
+				if (!e.isIntersecting) continue;
+				e.target.classList.remove("waiting");
+				io.unobserve(e.target);
+			}
+		});
+		for (const el of document.querySelectorAll(".ec [data-reveal]")) {
+			if (el.getBoundingClientRect().top < window.innerHeight) continue;
+			el.classList.add("waiting");
+			io.observe(el);
+		}
+	});
+</script>
