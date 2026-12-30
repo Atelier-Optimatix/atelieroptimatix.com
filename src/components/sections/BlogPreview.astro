@@ -14,7 +14,7 @@ interface Props {
 
 const { post } = Astro.props;
 
-const unlocalizedPath = unlocalizedUrl(post.slug);
+const unlocalizedPath = unlocalizedUrl(post.id);
 const localizedPath = translatePath(
 	currentLocale ?? defaultLocale,
 	`/post${unlocalizedPath}`,

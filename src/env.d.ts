@@ -4,7 +4,7 @@
 /// <reference types="vite-plugin-pwa/vanillajs" />
 /// <reference types="vite-plugin-pwa/pwa-assets" />
 
-import type { CollectionEntry, ContentEntryMap } from "astro:content";
+import type { CollectionEntry, CollectionKey } from "astro:content";
 
 declare global {
 	interface Window {
@@ -78,11 +78,11 @@ declare global {
 		widget: WidgetSettings;
 	}
 
-	interface CollectionProps<CollectionName extends keyof ContentEntryMap> {
+	interface CollectionProps<CollectionName extends CollectionKey> {
 		data: CollectionEntry<CollectionName>;
 	}
 
-	interface PathParams<CollectionName extends keyof ContentEntryMap> {
+	interface PathParams<CollectionName extends CollectionKey> {
 		params: {
 			lang: string;
 			slug: string | undefined;

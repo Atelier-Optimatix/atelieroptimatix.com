@@ -8,11 +8,11 @@ const posts = await getCollection("posts");
 
 const allPosts = posts
 	.map((post) => {
-		const [lang, ...slug] = post.slug.split("/");
+		const [lang, ...slug] = post.id.split("/");
 		return {
 			...post,
 			lang: lang,
-			slug: post.slug.startsWith("/") ? post.slug : `/${post.slug}`,
+			id: post.id.startsWith("/") ? post.id : `/${post.id}`,
 		};
 	})
 	.filter((post) => post.lang === currentLocale && !post.data.hidden)

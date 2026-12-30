@@ -1,5 +1,5 @@
 ---
-import type { CollectionEntry } from "astro:content";
+import { type CollectionEntry, render } from "astro:content";
 import PostLayout from "@/layouts/PostLayout.astro";
 import { getCollectionStaticPaths } from "@/lib/collection-helpers";
 
@@ -12,7 +12,7 @@ export async function getStaticPaths() {
 }
 
 const { data: post } = Astro.props;
-const { Content } = await post.render();
+const { Content } = await render(post);
 ---
 
 <PostLayout frontmatter={post}>
