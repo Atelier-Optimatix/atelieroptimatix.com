@@ -1,7 +1,7 @@
 import { getCollection } from "astro:content";
 import { translatePath } from "@/lib/localization-helpers";
 
-// Display order of the privacy documents. Anything flagged `legal` in
+// Display order of the privacy and legal documents. Anything flagged `legal` in
 // frontmatter but missing here sorts last, so a new policy still shows up in
 // the switcher and footer without a code change.
 const order = [
@@ -11,6 +11,12 @@ const order = [
 	"platform-privacy",
 	"educonnect-privacy-policy",
 	"kinder-care-privacy-policy",
+	"menu-privacy",
+	"events-privacy",
+	"menu-ordering-terms",
+	"event-ticket-terms",
+	"event-ticket-refund-policy",
+	"event-organiser-terms",
 	"legal",
 ];
 
