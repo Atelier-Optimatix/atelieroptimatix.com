@@ -50,6 +50,10 @@ const consentHref = translatePath(Astro.currentLocale ?? "en", "/website-privacy
 // widget is skipped and only the honeypot + timing checks apply.
 const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined;
 
+// Cloudflare Turnstile site key (public by design). Set PUBLIC_TURNSTILE_SITE_KEY
+// at build time; without it the captcha is skipped and only the honeypot applies.
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined;
+
 const fieldNames: Record<string, string> = {
 	"Full Name": "name",
 	Email: "email",
@@ -159,6 +163,10 @@ function fieldName(fieldTitle: string): string {
 		</div>
 	</div>
 </div>
+
+{turnstileSiteKey && (
+	<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+)}
 
 <script>
 	// Contact submissions go straight from the browser to the Central
