@@ -1,0 +1,86 @@
+---
+title: "Tutorial: Homework Settings"
+description: Turn on homework and online classes for your school, set reminders and file limits, and choose how teachers can hold online classes.
+product: educonnect
+section: Tutorials
+order: 243
+roles:
+  - admin
+lastUpdateDate: 2026-12-25
+sourcePaths:
+  - attendance-web-app/edu-frontend/lib/screens/homework/homework_settings_page.dart
+  - attendance-web-app/edu-frontend/lib/screens/online_classes/online_class_settings_card.dart
+  - attendance-web-app/backend/config/lmsOptions.js
+screenshotIds:
+  - "homework-settings"
+  - "homework-settings-online-classes"
+hidden: false
+---
+
+Open **Homework → Homework Settings**. You need the **Turn homework on & set limits** permission,
+which administrators have. Each change is saved as you make it.
+
+## Turn on homework
+
+Turn on **Turn on Homework**. Teachers can now set homework, and parents see **Homework** in their
+app.
+
+**Turning it off** hides homework, notes and work already handed in. Nothing is deleted, and it all
+comes back when you turn it on again. Online classes are turned off with it. They do not come back by
+themselves, so turn them on again too.
+
+## Reminder and limits
+
+| Setting | What it does | To begin with |
+| --- | --- | --- |
+| **Remind parents the day before** | One notification for homework due tomorrow that has not been handed in | On |
+| **Reminder time** | When it is sent, from 6:00 to 21:00 | 17:00 |
+| **Most files in one hand-in** | How many photos or PDFs a parent can send for one piece of homework, from 1 to 10 | 10 |
+
+Reminders are app notifications. They do not use SMS.
+
+## Turn on online classes
+
+1. Tell parents first. The video runs in Zoom, Google Meet or Teams, so children will use that
+   service.
+2. Turn on **Turn on online classes**. Homework must be on.
+3. Choose the **Ways of holding a class**.
+
+| Way | Set-up needed |
+| --- | --- |
+| **Pasted link** | None. Teachers make the meeting themselves and paste its link |
+| **Google Meet** | [Connect Google Meet](/docs/educonnect-tutorial-connect-google-meet) |
+| **Zoom** | [Connect Zoom](/docs/educonnect-tutorial-connect-zoom) |
+
+Google Meet and Zoom can be turned on only after their connection test has passed. Select **Set up
+Google Meet** or **Set up Zoom** to begin. Later, the same button says **Connection and addresses**.
+
+If more than one way is on, **Chosen to begin with** sets which one is already picked for teachers.
+They can choose another.
+
+Turning a way off stops new classes only. Classes already scheduled keep working.
+
+## Joining and class reminders
+
+| Setting | What it does | To begin with |
+| --- | --- | --- |
+| **Parents can join** | How early **Join** works, up to 30 minutes before the start | 10 minutes before |
+| **Remind parents before a class** | One notification before each class | On |
+| **Reminder** | How long before the class it is sent, from 10 to 120 minutes | 30 minutes before |
+
+## Turning online classes off
+
+Teachers cannot start classes and parents cannot join them, including ones already scheduled. Parents
+are not told, so tell them yourself. Nothing is deleted.
+
+## Choose who can use it
+
+Go to **Administration → Access Control** and look under **Homework & notes**. See
+[Add a User and Grant Access](/docs/educonnect-tutorial-users-and-access).
+
+To close homework or online classes for one child only, see
+[Control What Parents Can Open](/docs/educonnect-tutorial-portal-access).
+
+## Related
+
+- [Homework and Online Classes: Overview](/docs/educonnect-homework-overview)

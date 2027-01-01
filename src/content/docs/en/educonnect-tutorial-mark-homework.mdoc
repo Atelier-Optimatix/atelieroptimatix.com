@@ -1,0 +1,96 @@
+---
+title: "Tutorial: Mark and Return Homework"
+description: See who has handed in, mark the work on screen, and return it to the parent. Also how to ask for it again, record paper work or excuse a student.
+product: educonnect
+section: Tutorials
+order: 241
+roles:
+  - teacher
+  - admin
+lastUpdateDate: 2026-12-25
+sourcePaths:
+  - attendance-web-app/edu-frontend/lib/screens/homework/homework_post_page.dart
+  - attendance-web-app/edu-frontend/lib/screens/homework/homework_roster.dart
+  - attendance-web-app/edu-frontend/lib/screens/homework/homework_work_page.dart
+  - attendance-web-app/edu-frontend/lib/screens/homework/homework_marking.dart
+  - attendance-web-app/backend/services/lms/statusRules.js
+screenshotIds:
+  - "homework-hand-ins"
+  - "homework-marking"
+hidden: false
+---
+
+## See who has handed in
+
+1. Open **Homework → Homework**. The line above the list says how much work is waiting to be marked.
+2. Open the homework. The **Hand-ins** tab lists every student. **Details** shows the homework itself.
+3. Select a count at the top, such as **Handed in**, to see only those students.
+
+| Label | Meaning |
+| --- | --- |
+| **Not handed in** | Nothing has come in yet |
+| **Handed in** | In on time, and waiting to be marked |
+| **Late** | Came in after the due time, and is waiting to be marked |
+| **On paper** | Recorded by a teacher, and waiting to be marked |
+| **Asked again** | The parent has been asked to hand it in again |
+| **Returned** | The parent can see the marking |
+| **Excused** | Doesn't have to hand it in |
+
+## If a student is marked "Blocked"
+
+**Blocked** beside a student means the school has blocked homework for that student's parents, so
+they can't see it or hand it in now.
+
+- You can still mark and return work that has already been handed in.
+- **Ask again** won't reach the parents until they are unblocked.
+- Work handed in on paper can be recorded as usual.
+
+For questions, send the parents to the school office. The label covers homework only, so it does not
+tell you about online classes.
+
+## Mark a student's work
+
+1. Select the student's row.
+2. Look at the work. Open a photo to zoom in or turn it. A PDF opens outside the app.
+3. Enter the mark, if the homework has a maximum mark. Half marks and up to 2 decimal places are fine.
+4. Write a **Comment for the parent**.
+5. Select **Return**.
+
+The parent sees the mark and comment, and gets a notification. Until then they see nothing.
+
+**Next student** takes you straight to the next piece of work that is waiting.
+
+## Correct a mark
+
+Open the returned work, change the mark or comment, and select **Save changes**. The parent sees the
+change and gets a notification.
+
+## Ask for the work again
+
+Say what to do again in the comment, then select **Ask again**. The parent gets your comment without
+a mark, and can hand in new work, even after the due date. If they do, you can still see the first
+version under **Handed in before**.
+
+## Work done on paper
+
+1. In the **Hand-ins** list, select **On paper** beside the student.
+2. Turn on **It was late** if it was.
+3. Select **Record**.
+
+You can then return it with a mark, as with any other work.
+
+## Excuse a student
+
+Select **Excuse** and confirm. The parents see that the child does not have to hand this in. If work
+comes in anyway, it still counts.
+
+## New work while you are marking
+
+A parent can replace the work until you return it. If that happens while you have it open, nothing is
+sent. The new work appears, and your mark and comment are still there. Check them against the new
+work before you send them.
+
+## Related
+
+- [Set Homework or a Note](/docs/educonnect-tutorial-set-homework)
+- [Homework in the Parent App](/docs/shared-parent-homework)
