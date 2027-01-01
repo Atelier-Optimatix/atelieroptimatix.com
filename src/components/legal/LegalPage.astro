@@ -13,9 +13,9 @@ const { frontmatter, headings = [] } = Astro.props;
 const locale = Astro.currentLocale ?? "en";
 
 const labels: Record<string, { policies: string; contents: string; updated: string }> = {
-	en: { policies: "Privacy documents", contents: "On this page", updated: "Last updated" },
-	es: { policies: "Documentos de privacidad", contents: "En esta página", updated: "Última actualización" },
-	ms: { policies: "Dokumen privasi", contents: "Dalam halaman ini", updated: "Kemas kini terakhir" },
+	en: { policies: "Legal documents", contents: "On this page", updated: "Last updated" },
+	es: { policies: "Documentos legales", contents: "En esta página", updated: "Última actualización" },
+	ms: { policies: "Dokumen undang-undang", contents: "Dalam halaman ini", updated: "Kemas kini terakhir" },
 };
 const t = labels[locale] ?? labels.en;
 
