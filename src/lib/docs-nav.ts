@@ -15,7 +15,7 @@ import { defaultLocale } from "site.config";
  * EduConnect for schools and as KinderCare for kindergartens. KinderCare's own
  * section covers only what differs, plus its two mobile apps.
  */
-export const productOrder = ["educonnect", "kindercare", "admissions", "shared"] as const;
+export const productOrder = ["educonnect", "kindercare", "admissions", "shared", "menu", "events"] as const;
 
 export type Product = (typeof productOrder)[number];
 
@@ -23,7 +23,9 @@ export const productLabels: Record<Product, string> = {
 	educonnect: "EduConnect",
 	kindercare: "KinderCare",
 	admissions: "Admissions",
-	shared: "Across the platform",
+	shared: "Across EduConnect and KinderCare",
+	menu: "Restaurant menu & ordering",
+	events: "LUMI Events & ticketing",
 };
 
 export const productBlurbs: Record<Product, string> = {
@@ -33,6 +35,8 @@ export const productBlurbs: Record<Product, string> = {
 		"The kindergarten deployment of the same platform, plus the KinderCare staff and parent mobile apps.",
 	admissions: "The public admissions portal that applicants use before they become students.",
 	shared: "Behaviour that is the same no matter which deployment you are signed in to.",
+	menu: "The online menu guests order from, and the app businesses use to run it.",
+	events: "Buying tickets, and inviting, selling and checking in as an organiser.",
 };
 
 /**
@@ -45,6 +49,10 @@ export const sectionOrder = [
 	"For teachers",
 	"Advanced workflows",
 	"For parents",
+	"For guests",
+	"For businesses",
+	"For buyers",
+	"For organisers",
 	"Guides",
 ] as const;
 

@@ -15,15 +15,25 @@ const pageCount = nav.reduce(
 	<div data-pagefind-ignore>
 		<Title level={1}>User Guide</Title>
 		<p class="max-w-2xl pt-6 text-base text-slate-500">
-			{pageCount} pages covering EduConnect and its KinderCare deployment, the admissions portal
-			and the parent apps. Search above, or browse below.
+			{pageCount} pages covering restaurant menu and ordering, LUMI Events ticketing, EduConnect,
+			KinderCare, the admissions portal and the parent apps. Search above, or browse below.
 		</p>
 
 		<div class="flex flex-wrap gap-3 pt-8">
 			<a
+				href="/docs/menu-overview"
+				class="rounded-full bg-black px-4 py-2 text-sm font-medium text-white hover:bg-slate-800"
+				>Restaurant menu &amp; ordering</a
+			>
+			<a
+				href="/docs/events-overview"
+				class="rounded-full bg-black px-4 py-2 text-sm font-medium text-white hover:bg-slate-800"
+				>Event tickets</a
+			>
+			<a
 				href="/docs/educonnect-overview"
 				class="rounded-full bg-black px-4 py-2 text-sm font-medium text-white hover:bg-slate-800"
-				>Start here</a
+				>EduConnect: start here</a
 			>
 			<a
 				href="/docs/educonnect-setting-up-a-new-institute"

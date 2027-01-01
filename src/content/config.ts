@@ -77,7 +77,7 @@ const docsCollection = defineCollection({
 		z.object({
 			title: z.string(),
 			description: z.string(),
-			product: z.enum(["educonnect", "kindercare", "admissions", "shared"]),
+			product: z.enum(["educonnect", "kindercare", "admissions", "shared", "menu", "events"]),
 			// Sidebar grouping within a product. Omitted means "Guides".
 			section: z.optional(z.string()),
 			// Sort position within a section; ties fall back to title order.
